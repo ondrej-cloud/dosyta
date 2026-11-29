@@ -1,0 +1,98 @@
+/* 02 · Nikdo si toho nevšimne. Porcelánové pozadí, obří nadpis, karta sestry, řetěz obrázek → přepis → systém, obří 61 %.
+   Barvy z css/00-tema.css: tužka = dnešní stav (kresba sestry, přepis), rajčatová = problém (jen 61 % sedí). */
+#s-nikdo { padding: 0; }
+#s-nikdo .ni-nadpis { font-size: 104px; line-height: 1.02; letter-spacing: -0.04em; }
+
+/* 2.1 karta sestry: papír, tužka */
+#s-nikdo .ni-karta { position: absolute; left: 140px; top: 262px; width: 420px; height: 540px; overflow: visible; rotate: -2.5deg; }
+#s-nikdo .ni-papir { fill: var(--bila); }
+#s-nikdo .ni-radek { fill: var(--linka-j); }
+#s-nikdo .ni-linka { stroke: var(--linka-j); stroke-width: 2; }
+#s-nikdo .ni-tuzka { fill: none; stroke: var(--tuzka); stroke-linecap: round; }
+#s-nikdo .ni-talir { stroke-width: 4.5; }
+#s-nikdo .ni-talir-2 { stroke-width: 1.5; opacity: 0.45; }
+#s-nikdo .ni-stred { stroke-width: 2; opacity: 0.45; }
+#s-nikdo .ni-rysa { stroke-width: 3; opacity: 0.8; }
+#s-nikdo .ni-obed { font: 600 28px var(--pismo); fill: var(--tuzka); text-anchor: middle; }
+/* šrafy půlky: po stisku se dokreslí tah po tahu (reakce na stisk, pak stojí) */
+#s-nikdo .ni-srafy path { fill: none; stroke: var(--tuzka); stroke-width: 3.5; stroke-linecap: round; opacity: 0.85;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 260ms cubic-bezier(0.4, 0, 0.6, 1); }
+#s-nikdo .ni-karta.je .ni-srafy path { stroke-dashoffset: 0; }
+#s-nikdo .ni-srafy path:nth-child(1) { transition-delay: 250ms; } #s-nikdo .ni-srafy path:nth-child(2) { transition-delay: 310ms; }
+#s-nikdo .ni-srafy path:nth-child(3) { transition-delay: 370ms; } #s-nikdo .ni-srafy path:nth-child(4) { transition-delay: 430ms; }
+#s-nikdo .ni-srafy path:nth-child(5) { transition-delay: 490ms; } #s-nikdo .ni-srafy path:nth-child(6) { transition-delay: 550ms; }
+#s-nikdo .ni-srafy path:nth-child(7) { transition-delay: 610ms; } #s-nikdo .ni-srafy path:nth-child(8) { transition-delay: 670ms; }
+#s-nikdo .ni-srafy path:nth-child(9) { transition-delay: 730ms; } #s-nikdo .ni-srafy path:nth-child(10) { transition-delay: 790ms; }
+#s-nikdo .ni-srafy path:nth-child(11) { transition-delay: 850ms; }
+
+/* 2.2 řetěz: každý článek rozmazanější */
+#s-nikdo .ni-retez { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+#s-nikdo .ni-clanek { margin: 0; font: 600 34px/1.2 var(--pismo-nadpis); color: var(--tuzka); text-align: center; white-space: nowrap; }
+#s-nikdo .ni-c1 { position: absolute; left: 140px; width: 420px; top: 820px; }
+#s-nikdo .ni-sipka { position: absolute; top: 470px; font: 500 64px/1 var(--pismo); color: var(--tuzka); }
+#s-nikdo .ni-s1 { left: 594px; }
+#s-nikdo .ni-s2 { left: 954px; }
+#s-nikdo .ni-dlazdice { position: absolute; top: 380px; width: 250px; }
+#s-nikdo .ni-d2 { left: 676px; }
+#s-nikdo .ni-d3 { left: 1036px; }
+#s-nikdo .ni-obsah { position: relative; width: 250px; height: 250px; margin-bottom: 20px; border-radius: 16px; background: var(--bila); box-shadow: var(--stin-j); overflow: hidden; }
+#s-nikdo .ni-d2 .ni-obsah {                                           /* lísteček s ručně opsanou ½ */
+  background: repeating-linear-gradient(180deg, var(--bila) 0 46px, var(--linka-j) 46px 48px); }
+#s-nikdo .ni-rukou { position: absolute; inset: 0; display: grid; place-items: center; font: 600 150px/1 var(--pismo-nadpis);
+  color: var(--tuzka); rotate: -6deg; filter: blur(1.4px); }
+#s-nikdo .ni-obrazovka { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 0 34px;
+  background: #eef2f6; box-shadow: inset 0 0 0 10px var(--podnos), var(--stin-j); filter: blur(2.6px); }
+#s-nikdo .ni-obrazovka i { display: block; height: 14px; border-radius: 7px; background: var(--podnos-svetle); }
+#s-nikdo .ni-obrazovka i:nth-child(2) { width: 70%; }
+#s-nikdo .ni-obrazovka b { font: 700 54px/1 var(--pismo-nadpis); color: var(--inkoust-2); }
+#s-nikdo .ni-d3 .ni-clanek { filter: blur(0.6px); }
+
+/* 2.3 obří 61 % */
+#s-nikdo .ni-cislo { position: absolute; left: 1380px; top: 360px; }
+#s-nikdo .ni-cislo .sz-cislo { font-size: 250px; line-height: 0.86; letter-spacing: -0.045em; color: var(--rajce); }
+#s-nikdo .ni-cislo .sz-cislo small { font-size: 0.42em; }
+#s-nikdo .ni-popis { margin: 18px 0 0; font: 600 46px/1.12 var(--pismo-nadpis); letter-spacing: -0.015em; color: var(--inkoust); }
+
+/* okamžitý stav (skok, cesta zpět, tisk, omezený pohyb) */
+#s-nikdo.hned *, #s-nikdo.ni-ihned * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #s-nikdo * { transition: none !important; } }
+@media print { #s-nikdo .ni-srafy path { stroke-dashoffset: 0; } }
+
+/* 2.0 Danův klip (sestra odnáší nedojedený podnos), od 2.1 ztlumený pod kartou */
+#s-nikdo .ni-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; transition: opacity 500ms var(--ven); }
+#s-nikdo .ni-video.nacteno { opacity: 1; }
+#s-nikdo:not(.ni-papir) .ni-video2 { opacity: 0 !important; }
+#s-nikdo.ni-papir .ni-video:not(.ni-video2) { opacity: 0 !important; }
+#s-nikdo.ni-ztlum .ni-video.nacteno { opacity: 0.12; }
+@media print { #s-nikdo .ni-video { display: none; } }
+/* pás pod nadpisem jako na slajdech 6 a 7; od 2.2 jsou klipy ztlumené, pás zmizí */
+#s-nikdo .ni-zavoj { position: absolute; left: 0; top: 0; width: 1920px; height: 260px; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--porcelan) 92%, transparent) 0, color-mix(in srgb, var(--porcelan) 70%, transparent) 150px, transparent 260px);
+  transition: opacity 450ms var(--ven); }
+#s-nikdo.ni-ztlum .ni-zavoj { opacity: 0; }
+@media print { #s-nikdo .ni-zavoj { display: none; } }
+
+/* předtištěný arch: tenká tištěná kolečka, předchozí jídla vybarvená tužkou, dnešní kolečko zvýrazněné */
+#s-nikdo .ni-tisk { fill: none; stroke: #b9b0a2; stroke-width: 1.6; }
+#s-nikdo .ni-vybarveno { fill: var(--tuzka); opacity: 0.32; }
+#s-nikdo .ni-dnes { stroke-width: 3; }
+#s-nikdo .ni-srafy path { stroke-width: 2.6; }
+
+/* 1 → 2 plynule: nahoře poslední snímek slajdu 1 (svet-uvod.jpg), pod ním klip odnášení přiblížený 3,2× kolem bodu 992, 596,
+   takže jeho talíř (1075, 565) leží na talíři snímku (1258, 497). Snímek se rozplyne a kamera se oddálí do pokoje, kde sestra jde pro podnos.
+   Jen při příchodu stiskem ze slajdu 1 (js), jinak kamera stojí. Nadpis schovává filter, protože opacity drží animace .vstup z decku. */
+#s-nikdo .ni-kamera { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 992px 596px; }
+#s-nikdo .ni-most { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; pointer-events: none; }
+#s-nikdo.ni-z-uvodu .ni-kamera { transform: scale(3.2); will-change: transform; }
+#s-nikdo.ni-z-uvodu .ni-most { opacity: 1; }
+#s-nikdo.ni-z-uvodu.ni-jede .ni-kamera { transform: none; transition: transform 2100ms cubic-bezier(0.42, 0, 0.12, 1); }
+#s-nikdo.ni-z-uvodu.ni-jede .ni-most { opacity: 0; transition: opacity 700ms cubic-bezier(0.4, 0, 0.6, 1); }
+#s-nikdo.ni-z-uvodu .ni-nadpis { filter: opacity(0); }
+#s-nikdo.ni-z-uvodu .ni-zavoj { opacity: 0; }
+#s-nikdo.ni-z-uvodu.ni-jede .ni-nadpis { filter: opacity(1); transition: filter 700ms var(--ven) 1300ms; }
+#s-nikdo.ni-z-uvodu.ni-jede .ni-zavoj { opacity: 1; transition: opacity 700ms var(--ven) 1300ms; }
+/* slajd 2 nastupuje bez posunu a rychleji, aby pod ním slajd 1 nebyl vidět */
+#s-nikdo:not(.aktivni):not(.odchazi) { transform: none; }
+#s-nikdo.aktivni { transition: opacity 420ms var(--ven), transform 420ms var(--ven); }
+@media print { #s-nikdo .ni-most { display: none; } #s-nikdo .ni-kamera { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { #s-nikdo .ni-most { display: none; } #s-nikdo .ni-kamera { transform: none !important; } }

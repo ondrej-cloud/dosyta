@@ -1,0 +1,126 @@
+/* 07 · Funguje to (Honza). Barvy z css/00-tema.css: od oka = tužka (dnešní stav), jen fotka = modrošedá podnosu, s váhou = bylinka.
+   Jedna metrika pro všechny tři displeje: kolik odhadů sedí s váhou do ±10 % (v %), pod displejem odkud číslo je.
+   Displej jako modře podsvícená váha ESW z kuchyně FNUSA, stejně jako displej ~600 na slajdu 9 (stejné hodnoty panelu a displeje). */
+#s-funguje {
+  padding: 0;
+  --panel-vahy: #1d2228; --displej-vahy: #a6d8f2; --displej-cislice: #11293f;
+  --p7-pruh-max: 470px;
+}
+#s-funguje .p7-nadpis { font-size: 124px; line-height: 1.02; letter-spacing: -0.04em; }
+
+/* skutečné měření vlevo */
+#s-funguje .p7-mereni { position: absolute; left: var(--sz-x); top: 262px; width: 540px; height: 720px; margin: 0;
+  border-radius: 26px; overflow: hidden; background: var(--bila); box-shadow: var(--stin-j); }
+#s-funguje .p7-foto, #s-funguje .p7-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* rámeček kolem skutečného displeje váhy na fotce (displej je v px fotky 200–592 × 1014–1140, fotka je zmenšená na polovinu):
+   po dopadu fotky se na displej „zaostří“ bylinkový rámeček = proti tomuhle se měří */
+#s-funguje .p7-pravda { position: absolute; left: 88px; top: 495px; width: 220px; height: 85px; border: 5px solid var(--bylinka); border-radius: 14px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bila) 75%, transparent); opacity: 0; transform: scale(1.3);
+  transition: opacity 360ms var(--ven) 700ms, transform 650ms cubic-bezier(0.2, 1.3, 0.35, 1) 700ms; }
+#s-funguje.aktivni .p7-pravda { opacity: 1; transform: none; }
+#s-funguje:not(.kresli) .p7-pravda { transition: none; }
+/* 7.3 dopředu: když se ustálí displej „s váhou“, rámeček na skutečné váze jednou pulzne (třídu přidá js) */
+@keyframes p7-puls { 0% { transform: none; } 35% { transform: scale(1.09); } 100% { transform: none; } }
+#s-funguje .p7-pravda.p7-puls { animation: p7-puls 700ms cubic-bezier(0.3, 0.7, 0.4, 1) 1300ms 1; }
+@media print { #s-funguje .p7-pravda { opacity: 1; transform: none; } }
+
+/* příjezd slajdu: fotka z vážení dopadne na stůl (jen při vstupu dopředu, deck přidá .vstup) */
+@keyframes p7-dopad { from { opacity: 0; transform: translateY(48px) rotate(-2.4deg) scale(0.96); } to { opacity: 1; transform: none; } }
+#s-funguje .p7-mereni.vstup { animation-name: p7-dopad; animation-duration: 860ms; }
+#s-funguje .p7-cip { position: absolute; left: 18px; bottom: 18px; padding: 9px 16px 10px; border-radius: 10px;
+  background: color-mix(in srgb, var(--bila) 94%, transparent); font-size: 22px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--inkoust); white-space: nowrap; }
+
+/* tři řádky vpravo: popisek, pod ním pruh, vpravo displej */
+#s-funguje .p7-nad { position: absolute; left: 800px; top: 266px; margin: 0; font: 700 38px/1.2 var(--pismo-nadpis); letter-spacing: -0.015em; color: var(--inkoust-2); }
+#s-funguje .p7-radek { position: absolute; left: 800px; width: 970px; height: 196px;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; align-content: center; column-gap: 40px; row-gap: 18px; }
+#s-funguje .p7-oko { top: 336px; }
+#s-funguje .p7-fotka { top: 556px; }
+#s-funguje .p7-vaha { top: 776px; }
+#s-funguje .p7-co { grid-column: 1; grid-row: 1; margin: 0; font: 700 60px/1 var(--pismo-nadpis); letter-spacing: -0.03em; white-space: nowrap; }
+/* pod displejem odkud číslo je (Padova · 362 podnosů / náš test · 12 nádob / celkem · váha): na bílém podkladu, ať se čte i na dřevě */
+#s-funguje .p7-odkud { grid-column: 2; grid-row: 3; justify-self: center; margin: 0; padding: 5px 14px 6px; border-radius: 10px;
+  background: color-mix(in srgb, var(--bila) 92%, transparent); font-size: 23px; line-height: 1.2; font-weight: 600; letter-spacing: 0.005em;
+  color: var(--inkoust-2); white-space: nowrap; opacity: 0; transition: opacity 420ms var(--ven) 300ms; }
+#s-funguje .p7-radek.je .p7-odkud { opacity: 1; }
+#s-funguje .p7-oko .p7-co { color: var(--tuzka); }
+#s-funguje .p7-fotka .p7-co { color: var(--podnos); }
+#s-funguje .p7-vaha .p7-co { color: var(--bylinka); }
+
+/* pruh: délka = chyba poměrem k největší, naroste po stisku spolu s displejem */
+#s-funguje .p7-pruh { grid-column: 1; grid-row: 2; display: block; height: 30px; border-radius: 15px;
+  width: max(30px, calc(var(--w, 0) * var(--p7-pruh-max))); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1100ms var(--ven); }
+#s-funguje .p7-radek.je .p7-pruh { transform: none; }
+#s-funguje .p7-oko .p7-pruh { background: var(--tuzka); }
+#s-funguje .p7-fotka .p7-pruh { background: var(--podnos); }
+#s-funguje .p7-vaha .p7-pruh { background: var(--bylinka); }
+#s-funguje .p7-chybi .p7-pruh { width: var(--p7-pruh-max); background: none; border: 3px dashed var(--linka-j2); box-sizing: border-box; }
+
+/* displej váhy ESW: černý panel, modrý displej, tmavé číslice, nesvítící segmenty, ▼ STABILNÍ */
+#s-funguje .p7-lcd { grid-column: 2; grid-row: 1 / span 2; align-self: center; position: relative; min-width: 300px; justify-content: flex-end;
+  margin: 12px; padding: 12px 28px 34px 24px; border-radius: 10px; gap: 10px;
+  background: var(--displej-vahy); color: var(--displej-cislice);
+  box-shadow: inset 0 0 0 2px #84bcdc, 0 0 0 12px var(--panel-vahy), var(--stin-j); }
+#s-funguje .p7-lcd .lcd-cislo { position: relative; min-width: 3ch; text-align: right; font-size: 112px; font-weight: 600; letter-spacing: -0.03em; }   /* 3 číslice (100 %): všechny displeje stejně široké, nesvítící „888“ nepřeteče */
+#s-funguje .p7-lcd .lcd-cislo::before { content: attr(data-duch); position: absolute; right: 0; opacity: 0.07; }
+#s-funguje .p7-lcd .lcd-jednotka { font-size: 40px; }
+#s-funguje .p7-lcd .lcd-stav { position: absolute; left: 24px; bottom: 10px; font-size: 17px; letter-spacing: 0.1em; color: var(--displej-cislice); opacity: 0.18; }
+#s-funguje .p7-lcd .lcd-stav::before { content: "▼ "; }
+#s-funguje .p7-lcd.stabilni .lcd-stav { opacity: 1; }
+#s-funguje .p7-chybi .lcd-cislo { opacity: 0.35; }
+
+/* řádky jsou vidět od začátku jako vypnuté váhy: popisek čitelný (plný kontrast), displej tmavý (--lcd-pozadi) jen s nesvítícími
+   segmenty. Na stisk (.je) se displej rozsvítí, pruh naroste, procenta se dováží (js) a pod displejem se objeví zdroj */
+#s-funguje .p7-radek[data-krok] { opacity: 1; transform: none; }
+#s-funguje .p7-lcd { transition: background-color 220ms ease-out, box-shadow 220ms ease-out; }
+#s-funguje .p7-radek:not(.je) .p7-lcd { background: var(--lcd-pozadi); box-shadow: inset 0 0 0 2px #2c3a41, 0 0 0 12px var(--panel-vahy), var(--stin-j); }
+#s-funguje .p7-radek:not(.je) .lcd-cislo, #s-funguje .p7-radek:not(.je) .lcd-jednotka { color: transparent; }
+#s-funguje .p7-radek:not(.je) .lcd-cislo::before { color: var(--displej-vahy); opacity: 0.09; }
+#s-funguje .p7-radek:not(.je) .lcd-stav { opacity: 0; }
+
+#s-funguje .p7-zdroj { right: var(--sz-x); }
+
+/* cesta zpět o krok, tisk: bez přechodů */
+#s-funguje.p7-ihned * { transition: none !important; }
+@media print { #s-funguje * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { #s-funguje * { transition: none !important; } }
+
+/* než js zjistí, jestli je 3D varianta, fotka ani řádky nejsou vidět */
+#s-funguje.p7-ceka .p7-mereni, #s-funguje.p7-ceka .p7-radek, #s-funguje.p7-ceka .p7-nad { visibility: hidden; }
+/* ---- 3D varianta (.p7-hero, zapne js, když je render R11): stolek shora, vytištěná fotka, talíř jen fotka, talíř na váze ---- */
+#s-funguje .p7-3d { display: none; }
+#s-funguje.p7-hero .p7-3d { display: block; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#s-funguje .p7-3d-stul { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#s-funguje .p7-3d-ar { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+#s-funguje .p7-3d-zavoj { position: absolute; left: 0; top: 0; width: 1920px; height: 250px; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--porcelan) 90%, transparent) 0, color-mix(in srgb, var(--porcelan) 60%, transparent) 150px, transparent 250px); }
+#s-funguje.p7-hero .p7-mereni { display: none; }
+#s-funguje.p7-hero .p7-nad { left: auto; right: var(--sz-x); top: 110px; text-align: right; font-size: 40px; }
+
+/* řádky pod talíři: popisek vlevo, displej vpravo, pod displejem zdroj; pruh se ve 3D nepoužije (porovnání nese obraz) */
+#s-funguje.p7-hero .p7-radek { width: max-content; height: auto; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto;
+  align-items: center; column-gap: 18px; row-gap: 0; transform: translateX(-50%); }
+#s-funguje.p7-hero .p7-co { grid-column: 1; grid-row: 1; }
+#s-funguje.p7-hero .p7-lcd { grid-column: 2; grid-row: 1; }
+#s-funguje.p7-hero .p7-odkud { grid-column: 2; grid-row: 2; }
+#s-funguje.p7-hero .p7-pruh { display: none; }
+#s-funguje.p7-hero .p7-co { font-size: 52px; padding: 4px 22px 8px; border-radius: 18px; background: color-mix(in srgb, var(--bila) 88%, transparent); }
+#s-funguje.p7-hero .p7-lcd { margin-top: 14px; }
+
+/* 7.1 hledáček fotoaparátu a obrysy odhadu z fotky na talíři A, 7.2 bylinkový kruh kolem talíře na váze */
+#s-funguje .p7-ar { fill: none; opacity: 0; transition: opacity 420ms var(--ven); }
+#s-funguje .p7-ar-roh { stroke: var(--podnos); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+#s-funguje .p7-ar-obrys { stroke: var(--podnos); stroke-width: 4; stroke-dasharray: 10 9; }
+#s-funguje .p7-ar-vaha { stroke: var(--bylinka); stroke-width: 7; }
+#s-funguje.p7-hero .p7-ar.je-krok { opacity: 1; }
+#s-funguje .p7-ar-obrysy { transition-delay: 450ms; }
+#s-funguje.hned .p7-ar { transition: none; }
+/* ve 3D pod talíři málo místa: menší popisek a displej */
+#s-funguje.p7-hero .p7-co { font-size: 44px; }
+#s-funguje.p7-hero .p7-lcd { margin: 12px; min-width: 0; padding: 8px 22px 26px 18px; }
+#s-funguje.p7-hero .p7-lcd .lcd-cislo { font-size: 84px; }
+#s-funguje.p7-hero .p7-lcd .lcd-jednotka { font-size: 40px; }
+#s-funguje.p7-hero .p7-lcd .lcd-stav { left: 18px; bottom: 6px; font-size: 14px; }
+/* od oka ve 3D variantě: pod vytištěnou fotkou z vážení vlevo */
+#s-funguje.p7-hero .p7-oko { left: 380px !important; top: 872px !important; }

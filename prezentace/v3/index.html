@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dosyta · Hack jak Brno 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070c'/%3E%3Ccircle cx='32' cy='26' r='10' fill='%23ffc27a'/%3E%3Cpath d='M18 56l8-22h12l8 22z' fill='%23ffc27a' opacity='.35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="spolecne/base.css">
+<style>:root { --akcent: #ffb454 }</style>
+<link rel="stylesheet" href="css/00-pismo.css">
+<link rel="stylesheet" href="css/00-sazba.css">
+<link rel="stylesheet" href="css/00-tema.css">
+<link rel="stylesheet" href="css/s01-predstavte-si.css">
+<link rel="stylesheet" href="css/s02-nikdo-si-nevsimne.css">
+<link rel="stylesheet" href="css/s03-proc-na-tom-zalezi.css">
+<link rel="stylesheet" href="css/s04-dosyta-zmeri-samo.css">
+<link rel="stylesheet" href="css/s05-potreba.css">
+<link rel="stylesheet" href="css/s06-chut.css">
+<link rel="stylesheet" href="css/s07-funguje.css">
+<link rel="stylesheet" href="css/s08-jak.css">
+<link rel="stylesheet" href="css/s08-nis.css">
+<link rel="stylesheet" href="css/s09-skala.css">
+<link rel="stylesheet" href="css/s10-konec.css">
+<link rel="stylesheet" href="css/s90-zalohy.css">
+<link rel="stylesheet" href="css/s98-z-nis.css">
+</head>
+<body>
+<div class="jeviste">
+<div class="plocha">
+
+
+
+<!-- 01 · Představte si (staví Ondra, mluví Dan). Nad 3D videem media/svet-uvod.mp4: pohled pacienta z lůžka na JIP, otevření očí
+     z porcelánové bílé, nájezd na napůl snědený oběd, maso zůstalo celé (talíř je vpravo, střed asi x 1280; poslední snímek = svet-uvod.jpg).
+     Vše na stisk (data-kroky="2"): 1.0 Danův klip, sestra přináší oběd (media/pribeh-1-prinasi.mp4, přes celou plochu bez porcelánového závoje) · od 1.1 pohled z lůžka (svet-uvod.mp4) a 1.1 obří ½ „snědl půlku“ (tužka = dnešní odhad od oka) · 1.2 28 % bílkovin (rajčatová = problém).
+     Realistický AI záběr se sestrou se nepoužívá (rozhodnutí 28. 11. večer: lidé jen jako figuríny ve stylu 3D světa), archiv je v podklady/3d/teply/ai/.
+     Video řídí js/s01-predstavte-si.js; když chybí, zůstane porcelán. -->
+<section class="slajd" id="s-uvod" data-nazev="Představte si" data-kroky="2">
+  <video class="svet-video uv-v1 bez-vstupu" muted playsinline preload="auto" src="media/pribeh-1-prinasi.mp4" aria-hidden="true"></video>
+  <video class="svet-video uv-v2 bez-vstupu" muted playsinline preload="auto" src="media/svet-uvod.mp4" aria-hidden="true"></video>
+  <div class="svet-zavoj bez-vstupu" aria-hidden="true"></div>
+
+  <div class="uv-pulka" data-krok="1">
+    <p class="sz-cislo">½</p>
+    <p class="uv-popis">snědl půlku</p>
+  </div>
+  <div class="uv-bilkoviny" data-krok="2">
+    <p class="sz-cislo">28<small>&nbsp;%</small></p>
+    <p class="uv-popis">bílkovin</p>
+    <p class="uv-drobne">maso nese 28 z 39 g bílkovin a zbylo celé</p>
+  </div>
+
+  <p class="sz-zdroj" data-krok="1">Oběd dieta 3, FNUSA 23. 11.: maso nese 28 z 39 g bílkovin (72 %).</p>
+  <script type="application/json" class="poznamky-data">["0:00–0:16 · Dan", "Představte si, že ležíte na interně. Přinesou vám oběd,", "[mezerník] sníte brambory, maso necháte.", "[mezerník] Jenže bílkovin jste snědli jen 28 procent."]</script>
+</section>
+
+<!-- 02 · Nikdo si toho nevšimne (staví Ondra, mluví Dan). Porcelánové pozadí, vše na stisk (data-kroky="3"):
+     2.0 nadpis · 2.1 papírová karta sestry s talířem nakresleným tužkou a vyšrafovanou půlkou (šrafy se po stisku dokreslí) ·
+     2.2 řetěz obrázek → přepis → systém, každý článek rozmazanější (z ½ je v systému 50 %) · 2.3 obří 61 % zápisů sedí s váhou.
+     Tužková šedá = dnešní stav, rajčatová = problém. Pohyb jen přes CSS přechody na třídě .je od decku. -->
+<section class="slajd" id="s-nikdo" data-nazev="Nikdo si toho nevšimne" data-kroky="3">
+  <!-- Danovy 3D klipy: 2.0 sestra odnáší nedojedený podnos · 2.1 kreslí do papírové karty · od 2.2 ztlumené pod kartou a řetězem -->
+  <!-- při příchodu ze slajdu 1: nahoře stejný poslední snímek (talíř zblízka, media/svet-uvod.jpg), pod ním klip přiblížený 3,2× tak,
+       aby jeho talíř ležel na stejném místě; snímek se rozplyne a kamera se oddálí do pokoje (třídy .ni-z-uvodu a .ni-jede) -->
+  <div class="ni-kamera bez-vstupu" aria-hidden="true">
+    <video class="ni-video bez-vstupu" muted playsinline preload="auto" src="media/pribeh-2-odnasi.mp4" aria-hidden="true"></video>
+  </div>
+  <img class="ni-most bez-vstupu" src="media/svet-uvod.jpg" alt="" width="1920" height="1080" decoding="async" aria-hidden="true">
+  <video class="ni-video ni-video2 bez-vstupu" muted playsinline preload="auto" src="media/pribeh-3-papir.mp4" aria-hidden="true"></video>
+  <!-- porcelánový pás pod nadpisem, dokud jdou klipy naplno (2.0, 2.1); teplé klipy jsou tmavší než dřívější bílé -->
+  <div class="ni-zavoj bez-vstupu" aria-hidden="true"></div>
+  <h1 class="sz-nadpis ni-nadpis">Nikdo si toho nevšimne.</h1>
+
+  <!-- 2.2 předtištěný arch sestry: 20 koleček (talířů) na A4, u každého jídla se jen vybarví, kolik snědl; dnes půlka (bez jmen, jen šedé řádky) -->
+  <svg class="ni-karta" data-krok="2" viewBox="0 0 420 540" width="420" height="540" aria-label="Předtištěný arch sestry s koly talířů, dnešní oběd vybarvený napůl">
+    <defs>
+      <filter id="ni-stin" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1e1a16" flood-opacity="0.1"/></filter>
+      <clipPath id="ni-pulka"><path d="M175 270A30 30 0 0 1 175 330Z"/></clipPath>
+    </defs>
+    <rect x="10" y="10" width="400" height="520" rx="10" class="ni-papir" filter="url(#ni-stin)"/>
+    <rect x="40" y="40" width="170" height="13" rx="6.5" class="ni-radek"/><rect x="40" y="64" width="110" height="11" rx="5.5" class="ni-radek"/>
+    <rect x="63" y="98" width="44" height="9" rx="4.5" class="ni-radek"/><rect x="153" y="98" width="44" height="9" rx="4.5" class="ni-radek"/><rect x="243" y="98" width="44" height="9" rx="4.5" class="ni-radek"/><rect x="333" y="98" width="44" height="9" rx="4.5" class="ni-radek"/>
+    <circle cx="85" cy="150" r="30" class="ni-tisk"/><circle cx="175" cy="150" r="30" class="ni-tisk"/><circle cx="265" cy="150" r="30" class="ni-tisk"/><circle cx="355" cy="150" r="30" class="ni-tisk"/><circle cx="85" cy="225" r="30" class="ni-tisk"/><circle cx="175" cy="225" r="30" class="ni-tisk"/><circle cx="265" cy="225" r="30" class="ni-tisk"/><circle cx="355" cy="225" r="30" class="ni-tisk"/><circle cx="85" cy="300" r="30" class="ni-tisk"/><circle cx="175" cy="300" r="30" class="ni-tisk"/><circle cx="265" cy="300" r="30" class="ni-tisk"/><circle cx="355" cy="300" r="30" class="ni-tisk"/><circle cx="85" cy="375" r="30" class="ni-tisk"/><circle cx="175" cy="375" r="30" class="ni-tisk"/><circle cx="265" cy="375" r="30" class="ni-tisk"/><circle cx="355" cy="375" r="30" class="ni-tisk"/><circle cx="85" cy="450" r="30" class="ni-tisk"/><circle cx="175" cy="450" r="30" class="ni-tisk"/><circle cx="265" cy="450" r="30" class="ni-tisk"/><circle cx="355" cy="450" r="30" class="ni-tisk"/>
+    <g class="ni-minule"><circle cx="85" cy="150" r="30" class="ni-vybarveno"/><path d="M175 150L175 120A30 30 0 1 1 145.0 150.0Z" class="ni-vybarveno"/><path d="M265 150L265 120A30 30 0 0 1 265.0 180.0Z" class="ni-vybarveno"/><circle cx="355" cy="150" r="30" class="ni-vybarveno"/><path d="M85 225L85 195A30 30 0 0 1 115.0 225.0Z" class="ni-vybarveno"/><path d="M175 225L175 195A30 30 0 1 1 145.0 225.0Z" class="ni-vybarveno"/><circle cx="265" cy="225" r="30" class="ni-vybarveno"/><path d="M355 225L355 195A30 30 0 0 1 355.0 255.0Z" class="ni-vybarveno"/><path d="M85 300L85 270A30 30 0 1 1 55.0 300.0Z" class="ni-vybarveno"/></g>
+    <g class="ni-srafy" clip-path="url(#ni-pulka)"><path pathLength="1" d="M133 299.5L217 215.5"/><path pathLength="1" d="M133 308.0L217 224.0"/><path pathLength="1" d="M133 316.5L217 232.5"/><path pathLength="1" d="M133 325.0L217 241.0"/><path pathLength="1" d="M133 333.5L217 249.5"/><path pathLength="1" d="M133 342.0L217 258.0"/><path pathLength="1" d="M133 350.5L217 266.5"/><path pathLength="1" d="M133 359.0L217 275.0"/><path pathLength="1" d="M133 367.5L217 283.5"/><path pathLength="1" d="M133 376.0L217 292.0"/><path pathLength="1" d="M133 384.5L217 300.5"/></g>
+    <circle cx="175" cy="300" r="30" class="ni-tuzka ni-dnes"/>
+  </svg>
+
+  <!-- 2.2 řetěz: obrázek → přepis → systém, každý článek rozmazanější -->
+  <div class="ni-retez" data-krok="2">
+    <p class="ni-clanek ni-c1">obrázek</p>
+    <span class="ni-sipka ni-s1" aria-hidden="true">→</span>
+    <div class="ni-dlazdice ni-d2">
+      <div class="ni-obsah"><span class="ni-rukou">½</span></div>
+      <p class="ni-clanek">přepis</p>
+    </div>
+    <span class="ni-sipka ni-s2" aria-hidden="true">→</span>
+    <div class="ni-dlazdice ni-d3">
+      <div class="ni-obsah ni-obrazovka"><i></i><i></i><b>50 %</b><i></i></div>
+      <p class="ni-clanek">systém</p>
+    </div>
+  </div>
+
+  <!-- 2.3 obří 61 % -->
+  <div class="ni-cislo" data-krok="3">
+    <p class="sz-cislo">61<small>&nbsp;%</small></p>
+    <p class="ni-popis">zápisů sedí<br>s&nbsp;váhou</p>
+  </div>
+
+  <p class="sz-zdroj" data-krok="3">61 % zápisů sedí s váhou: Favaretto et al., Nutrients 2026.</p>
+  <script type="application/json" class="poznamky-data">["0:16–0:38 · Dan", "(běží klip: sestra odnáší nedojedený podnos) Sestra podnos odnese", "[mezerník] (klip: sestra kreslí kolečko) a v kolečku na archu vybarví půlku. Ten obrázek pak někdo čte", "[mezerník] a přepisuje do systému.", "[mezerník] S váhou sedí jen v šedesáti procentech a příjem spíš nadhodnocuje. Na kartě jíte půlku, ve skutečnosti den po dni míň."]</script>
+</section>
+
+<!-- 03 · Proč na tom záleží (staví Ondra, mluví Dan; 29. 11. ráno předěláno do teplého 3D světa jako slajdy 5–7).
+     Pod textem dřevěný stůl z renderu (media/s06-stul.jpg) v odpoledním světle, vlevo porcelánový závoj s obřími čísly,
+     vpravo skutečné 3D talíře (stejné rendery jako slajd 6). Vše na stisk (data-kroky="2"):
+     3.0 nadpis nad prázdným stolem ·
+     3.1 zprava přijedou dva talíře (snědl celou porci / snědl jen ¼, render s ¾ jídla), pod každým lísteček s pruhem rizika 1× a 2×, vlevo obří 2× ·
+     3.2 talíře ustoupí, na stůl dopadne bílá karta: 100 teček = 100 pacientů, 10 vyplněných (do 30 dnů zemře), 3 z nich přejdou do bylinkové,
+         vlevo 10 % → 7 % (EFFORT). Rajčatová = problém a zbytky, tužka = dnes, bylinková = včasná podpora.
+     Jen souvislost (Hiesmayr) a výsledek studie (EFFORT), žádné „zachraňuje životy“. Pohyb v css/s03-proc-na-tom-zalezi.css, okamžitý stav v js. -->
+<section class="slajd" id="s-proc" data-nazev="Proč na tom záleží" data-kroky="2">
+  <img class="pr-stul" src="media/s06-stul.jpg" alt="" width="1920" height="1080" decoding="async">
+  <div class="pr-svetlo" aria-hidden="true"></div>
+  <div class="pr-zavoj" aria-hidden="true"></div>
+
+  <h1 class="sz-nadpis pr-nadpis">Proč na tom záleží.</h1>
+
+  <!-- 3.1 talíře na stole -->
+  <div class="pr-talire bez-posunu" data-krok="1" role="img" aria-label="Talíř snědený celý: riziko 1×. Talíř snědený jen na čtvrtinu: riziko úmrtí do 30 dnů 2×.">
+    <div class="pr-t pr-t1">
+      <img class="pr-img" src="media/s06-servirovani-00.png" alt="" width="1200" height="1200" decoding="async">
+      <div class="pr-listek"><p class="pr-co">snědl celou porci</p><p class="pr-riziko"><span class="pr-pruh"><i></i></span><b>1×</b></p></div>
+    </div>
+    <div class="pr-t pr-t2">
+      <img class="pr-img" src="media/s06-talir-04.png" alt="" width="1200" height="1200" decoding="async">
+      <div class="pr-listek"><p class="pr-co">snědl jen <b>¼</b></p><p class="pr-riziko"><span class="pr-pruh"><i></i></span><b>2×</b></p></div>
+    </div>
+  </div>
+
+  <div class="pr-slunce" aria-hidden="true"></div>
+
+  <div class="pr-blok pr-a" data-krok="1">
+    <p class="sz-cislo pr-cislo pr-2x">2×</p>
+    <p class="pr-popis">vyšší riziko úmrtí do 30&nbsp;dnů,<br>když sní jen čtvrtinu porce</p>
+  </div>
+
+  <!-- 3.2 karta: ze 100 pacientů 10 → 7 -->
+  <div class="pr-karta bez-posunu" data-krok="2">
+    <p class="pr-hlava">Úmrtnost do 30&nbsp;dnů</p>
+    <div class="pr-karta-telo">
+      <svg class="pr-mrizka" viewBox="0 0 370 370" width="370" height="370" aria-label="Ze 100 pacientů do 30 dnů zemře 10, s včasnou nutriční podporou 7"><circle cx="14" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:0"/><circle cx="52" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:1"/><circle cx="90" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:2"/><circle cx="128" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:3"/><circle cx="166" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:4"/><circle cx="204" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:5"/><circle cx="242" cy="14" r="12.5" class="pr-d pr-umrti" style="--i:6"/><circle cx="280" cy="14" r="12.5" class="pr-d pr-umrti pr-ubude" style="--i:7"/><circle cx="318" cy="14" r="12.5" class="pr-d pr-umrti pr-ubude" style="--i:8"/><circle cx="356" cy="14" r="12.5" class="pr-d pr-umrti pr-ubude" style="--i:9"/><circle cx="14" cy="52" r="12.5" class="pr-d"/><circle cx="52" cy="52" r="12.5" class="pr-d"/><circle cx="90" cy="52" r="12.5" class="pr-d"/><circle cx="128" cy="52" r="12.5" class="pr-d"/><circle cx="166" cy="52" r="12.5" class="pr-d"/><circle cx="204" cy="52" r="12.5" class="pr-d"/><circle cx="242" cy="52" r="12.5" class="pr-d"/><circle cx="280" cy="52" r="12.5" class="pr-d"/><circle cx="318" cy="52" r="12.5" class="pr-d"/><circle cx="356" cy="52" r="12.5" class="pr-d"/><circle cx="14" cy="90" r="12.5" class="pr-d"/><circle cx="52" cy="90" r="12.5" class="pr-d"/><circle cx="90" cy="90" r="12.5" class="pr-d"/><circle cx="128" cy="90" r="12.5" class="pr-d"/><circle cx="166" cy="90" r="12.5" class="pr-d"/><circle cx="204" cy="90" r="12.5" class="pr-d"/><circle cx="242" cy="90" r="12.5" class="pr-d"/><circle cx="280" cy="90" r="12.5" class="pr-d"/><circle cx="318" cy="90" r="12.5" class="pr-d"/><circle cx="356" cy="90" r="12.5" class="pr-d"/><circle cx="14" cy="128" r="12.5" class="pr-d"/><circle cx="52" cy="128" r="12.5" class="pr-d"/><circle cx="90" cy="128" r="12.5" class="pr-d"/><circle cx="128" cy="128" r="12.5" class="pr-d"/><circle cx="166" cy="128" r="12.5" class="pr-d"/><circle cx="204" cy="128" r="12.5" class="pr-d"/><circle cx="242" cy="128" r="12.5" class="pr-d"/><circle cx="280" cy="128" r="12.5" class="pr-d"/><circle cx="318" cy="128" r="12.5" class="pr-d"/><circle cx="356" cy="128" r="12.5" class="pr-d"/><circle cx="14" cy="166" r="12.5" class="pr-d"/><circle cx="52" cy="166" r="12.5" class="pr-d"/><circle cx="90" cy="166" r="12.5" class="pr-d"/><circle cx="128" cy="166" r="12.5" class="pr-d"/><circle cx="166" cy="166" r="12.5" class="pr-d"/><circle cx="204" cy="166" r="12.5" class="pr-d"/><circle cx="242" cy="166" r="12.5" class="pr-d"/><circle cx="280" cy="166" r="12.5" class="pr-d"/><circle cx="318" cy="166" r="12.5" class="pr-d"/><circle cx="356" cy="166" r="12.5" class="pr-d"/><circle cx="14" cy="204" r="12.5" class="pr-d"/><circle cx="52" cy="204" r="12.5" class="pr-d"/><circle cx="90" cy="204" r="12.5" class="pr-d"/><circle cx="128" cy="204" r="12.5" class="pr-d"/><circle cx="166" cy="204" r="12.5" class="pr-d"/><circle cx="204" cy="204" r="12.5" class="pr-d"/><circle cx="242" cy="204" r="12.5" class="pr-d"/><circle cx="280" cy="204" r="12.5" class="pr-d"/><circle cx="318" cy="204" r="12.5" class="pr-d"/><circle cx="356" cy="204" r="12.5" class="pr-d"/><circle cx="14" cy="242" r="12.5" class="pr-d"/><circle cx="52" cy="242" r="12.5" class="pr-d"/><circle cx="90" cy="242" r="12.5" class="pr-d"/><circle cx="128" cy="242" r="12.5" class="pr-d"/><circle cx="166" cy="242" r="12.5" class="pr-d"/><circle cx="204" cy="242" r="12.5" class="pr-d"/><circle cx="242" cy="242" r="12.5" class="pr-d"/><circle cx="280" cy="242" r="12.5" class="pr-d"/><circle cx="318" cy="242" r="12.5" class="pr-d"/><circle cx="356" cy="242" r="12.5" class="pr-d"/><circle cx="14" cy="280" r="12.5" class="pr-d"/><circle cx="52" cy="280" r="12.5" class="pr-d"/><circle cx="90" cy="280" r="12.5" class="pr-d"/><circle cx="128" cy="280" r="12.5" class="pr-d"/><circle cx="166" cy="280" r="12.5" class="pr-d"/><circle cx="204" cy="280" r="12.5" class="pr-d"/><circle cx="242" cy="280" r="12.5" class="pr-d"/><circle cx="280" cy="280" r="12.5" class="pr-d"/><circle cx="318" cy="280" r="12.5" class="pr-d"/><circle cx="356" cy="280" r="12.5" class="pr-d"/><circle cx="14" cy="318" r="12.5" class="pr-d"/><circle cx="52" cy="318" r="12.5" class="pr-d"/><circle cx="90" cy="318" r="12.5" class="pr-d"/><circle cx="128" cy="318" r="12.5" class="pr-d"/><circle cx="166" cy="318" r="12.5" class="pr-d"/><circle cx="204" cy="318" r="12.5" class="pr-d"/><circle cx="242" cy="318" r="12.5" class="pr-d"/><circle cx="280" cy="318" r="12.5" class="pr-d"/><circle cx="318" cy="318" r="12.5" class="pr-d"/><circle cx="356" cy="318" r="12.5" class="pr-d"/><circle cx="14" cy="356" r="12.5" class="pr-d"/><circle cx="52" cy="356" r="12.5" class="pr-d"/><circle cx="90" cy="356" r="12.5" class="pr-d"/><circle cx="128" cy="356" r="12.5" class="pr-d"/><circle cx="166" cy="356" r="12.5" class="pr-d"/><circle cx="204" cy="356" r="12.5" class="pr-d"/><circle cx="242" cy="356" r="12.5" class="pr-d"/><circle cx="280" cy="356" r="12.5" class="pr-d"/><circle cx="318" cy="356" r="12.5" class="pr-d"/><circle cx="356" cy="356" r="12.5" class="pr-d"/></svg>
+      <div class="pr-legenda">
+        <p><b>100</b> teček<br>= 100&nbsp;pacientů</p>
+        <p><i class="pr-vzor" aria-hidden="true"></i>do 30&nbsp;dnů<br>zemře</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pr-blok pr-b" data-krok="2">
+    <p class="sz-cislo pr-cislo pr-pomer"><span class="pr-pred">10<small>&nbsp;%</small></span><span class="pr-sipka" aria-hidden="true">→</span><span class="pr-po">7<small>&nbsp;%</small></span></p>
+    <p class="pr-popis">když nutriční podpora<br>přijde včas</p>
+  </div>
+
+  <p class="sz-zdroj" data-krok="1">2×: Hiesmayr et al., Clin Nutr 2009 (průřezová data, jen souvislost) · 10 % → 7 %: Schuetz et al., Lancet 2019 (EFFORT, randomizovaná studie).</p>
+  <script type="application/json" class="poznamky-data">["0:38–0:55 · Dan", "[nadpis přijde s přechodem, hned mezerník]", "[mezerník] A kdo sní jen čtvrtinu porce, má dvakrát vyšší riziko, že do měsíce zemře.", "[mezerník] Včasná nutriční podpora přitom snížila úmrtnost z deseti na sedm procent. Jenže včas to jde, jen když víme, kolik pacient opravdu snědl."]</script>
+</section>
+
+<!-- 04 · Dosyta to změří samo (staví Ondra, mluví Dan). Pod textem Danův 3D klip media/pribeh-4-stanice.mp4 (tři podnosy stanicí, zbytky do koše na váze).
+     Vše na stisk (data-kroky="2"): 4.0 nadpis a klip stanice · 4.1 obří „0 psaní“ pro sestru ·
+     4.2 klip stojí na posledním snímku pod porcelánovým závojem, „0 psaní“ zmizí a vpravo vyjede 2D rovnice:
+         fotka talíře (výřez z media/hero-podnos.png, obrysy zbytků maso ⅔ a brambory ⅓) + displej váhy 108 g = výsledek po složkách
+         (pruh 108 g se rozdělí na maso 72 g a brambory 36 g, snědl 69 %, 482 kcal · 25 g bílkovin; stejná čísla jako slajdy 8 a 9 a aplikace),
+         vlevo dole věta pro lékaře a terapeuta a čip InterSystems IRIS · FHIR, ke kterému z karty vede linka.
+     Ve 4.0 a 4.1 je přes klip vidět, že podnos fotí i kamera: cvaknutí u každého podnosu a štítek „fotka“ u kamery (data media/pribeh-4-stanice.json).
+     Klip, kameru a displej váhy řídí js/s04-dosyta-zmeri-samo.js, zbytek pohybu css/s04-dosyta-zmeri-samo.css. Když klip chybí, zůstane porcelán. -->
+<section class="slajd" id="s-samo" data-nazev="Dosyta to změří samo" data-kroky="2">
+  <video class="svet-video sa-v1 bez-vstupu" muted playsinline preload="auto" src="media/pribeh-4-stanice.mp4" aria-hidden="true"></video>
+  <div class="svet-zavoj bez-vstupu" aria-hidden="true"></div>
+
+  <!-- 4.0–4.1 kamera nad stanicí fotí každý podnos: kužel záběru, záblesk a rohy hledáčku na podnosu, puls u hlavy kamery
+       a štítek „fotka“, ve kterém se za každý vyfocený podnos vybarví tečka. Časy a polohy jsou v media/pribeh-4-stanice.json
+       (pixely klipu 1920 × 1080), kreslí js podle času klipu. Bez klipu nebo bez json se neukáže nic, ve 4.2 je to schované. -->
+  <div class="sa-kamera bez-vstupu" aria-hidden="true">
+    <svg class="sa-kam-svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+      <polygon class="sa-kam-kuzel" points=""/>
+      <polygon class="sa-kam-blesk" points=""/>
+      <path class="sa-kam-rohy" d=""/>
+      <line class="sa-kam-vod"/>
+      <circle class="sa-kam-kruh" r="9"/>
+      <circle class="sa-kam-bod" r="7"/>
+    </svg>
+    <p class="sa-fotka">
+      <svg class="sa-fotka-znak" viewBox="0 0 32 32" width="32" height="32"><path class="sa-fz-telo" d="M11 6h10l2.2 3.6H26a3 3 0 0 1 3 3V23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V12.6a3 3 0 0 1 3-3h2.8z"/><circle class="sa-fz-cocka" cx="16" cy="17.6" r="5.4"/><circle class="sa-fz-stred" cx="16" cy="17.6" r="2.7"/></svg>
+      <span>fotka</span><span class="sa-fotka-tecky"></span>
+    </p>
+  </div>
+
+  <div class="sa-clona bez-posunu" data-krok="2" aria-hidden="true"></div>
+
+  <h1 class="sz-nadpis sa-nadpis"><span class="snedeno">Dosyta</span> to<br>změří samo.</h1>
+
+  <div class="sa-psani" data-jen-krok="1">
+    <p class="sz-cislo">0<small>psaní</small></p>
+    <p class="sa-popis">pro sestru</p>
+  </div>
+
+  <!-- 4.2 rovnice: fotka + váha = výsledek po složkách -->
+  <div class="sa-rovnice bez-posunu" data-krok="2" role="img" aria-label="Fotka zbytků na talíři (maso dvě třetiny, brambory třetina) plus váha 108 g se rovná výsledku po složkách: maso 72 g, brambory 36 g, snědl 69 %, 482 kcal a 25 g bílkovin.">
+    <div class="sa-foto">
+      <div class="sa-talir"></div>
+      <!-- obrysy zbytků ze slajdu 8 (souřadnice hero-podnos.png 2400 × 1600), viewBox = výřez talíře: střed 1436, 814, poloměr 476 -->
+      <svg class="sa-obrysy" viewBox="960 338 952 952" width="300" height="300" aria-hidden="true">
+        <defs>
+          <mask id="sa-m-maso" maskUnits="userSpaceOnUse" x="960" y="338" width="952" height="952"><path class="sa-odhal" pathLength="1" d="M1316 880C1310 760 1420 676 1560 676C1700 676 1830 760 1828 890C1826 1010 1720 1094 1570 1094C1430 1094 1322 1000 1316 880Z"/></mask>
+          <mask id="sa-m-bramb" maskUnits="userSpaceOnUse" x="960" y="338" width="952" height="952"><path class="sa-odhal sa-odhal-2" pathLength="1" d="M1120 790C1116 680 1190 590 1296 590C1400 590 1478 680 1478 790C1478 900 1400 994 1296 994C1190 994 1124 900 1120 790Z"/></mask>
+        </defs>
+        <path class="sa-obrys" mask="url(#sa-m-maso)" d="M1316 880C1310 760 1420 676 1560 676C1700 676 1830 760 1828 890C1826 1010 1720 1094 1570 1094C1430 1094 1322 1000 1316 880Z"/>
+        <path class="sa-obrys" mask="url(#sa-m-bramb)" d="M1120 790C1116 680 1190 590 1296 590C1400 590 1478 680 1478 790C1478 900 1400 994 1296 994C1190 994 1124 900 1120 790Z"/>
+      </svg>
+      <p class="sa-stitek sa-st-bramb">brambory&nbsp;⅓</p>
+      <p class="sa-stitek sa-st-maso">maso&nbsp;⅔</p>
+      <p class="sa-co">fotka: co zbylo</p>
+    </div>
+
+    <p class="sa-op sa-plus">+</p>
+
+    <div class="sa-vaha">
+      <div class="lcd stabilni"><span class="lcd-stav">STABILNÍ</span><span class="lcd-cislo">108</span><span class="lcd-jednotka">g</span></div>
+      <p class="sa-co">váha: kolik zbylo</p>
+    </div>
+
+    <p class="sa-op sa-rovno">=</p>
+
+    <div class="sa-vysledek">
+      <p class="sa-v-hlava">zbytky po složkách</p>
+      <div class="sa-pruh">
+        <i class="sa-p-maso"><b>72&nbsp;g</b></i><i class="sa-p-bramb"><b>36&nbsp;g</b></i>
+        <span class="sa-p-cely">108&nbsp;g</span>
+      </div>
+      <div class="sa-pruh-popisky"><span>maso</span><span>brambory</span></div>
+      <p class="sa-snedl"><small>snědl</small> 69&nbsp;%</p>
+      <p class="sa-energie">482&nbsp;kcal · 25&nbsp;g bílkovin</p>
+    </div>
+  </div>
+
+  <!-- linka z karty výsledku k čipu systému (souřadnice plochy 1920 × 1080) -->
+  <svg class="sa-linka bez-posunu" data-krok="2" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
+    <path class="sa-linka-cara" pathLength="1" d="M1580 714V904Q1580 928 1556 928H476"/>
+    <path class="sa-linka-hrot" d="M490 916L476 928L490 940"/>
+  </svg>
+
+  <div class="sa-kam" data-krok="2">
+    <p class="sa-veta">Po složkách rovnou<br>lékaři a terapeutovi.</p>
+    <p class="sa-cip">InterSystems IRIS · FHIR</p>
+  </div>
+
+  <script type="application/json" class="poznamky-data">["0:55–1:15 · Dan", "Dosyta to změří samo.", "[mezerník] Sestra podnos jen odnese jako dnes. V jídelně ho nasnímá 3D kamera, zbytky zváží váha.", "[mezerník] Fotka řekne, co zbylo, váha kolik. Dohromady výsledek po složkách a ten jde rovnou do systému lékaře. Bez psaní a bez přepisování."]</script>
+</section>
+
+<!-- 05 · Víme, co potřebujete (Honza). Vše na stisk (data-kroky="3"), nic podle času:
+     5.0 nadpis, dva porcelánové talíře shora přijedou po pásu: okraj talíře je kruh cíle (1 900 kcal, 70 g bílkovin), ryska na 75 % ·
+     5.1 okraje se zaplní tím, co pacient dnes snědl (bylinka); co chybí do 75 %, šrafuje rajče ·
+     5.2 pět dní pod ryskou: sloupce se postaví jeden po druhém (osa a ryska jsou vidět od začátku) ·
+     5.3 lísteček pro terapeuta se vytiskne a spadne na prázdný bodec, který čeká od začátku. -->
+<section class="slajd" id="s-potreba" data-nazev="Víme, co potřebujete" data-kroky="3">
+  <!-- 3D varianta (render R7a/R7b, když je v media/, zapne ji js/s05-potreba.js třídou .p5-hero): dnešní podnos u lůžka shora
+       přes celý slajd, kruhy energie a bílkovin přímo na okraji talíře v perspektivě; na 5.2 kamera odjede na pět podnosů po–pá.
+       Bez renderu zůstane kreslená varianta níž. -->
+  <div class="p5-scena bez-vstupu" aria-hidden="true">
+    <img class="p5-scena-img" alt="" decoding="async">
+    <video class="p5-scena-klip" muted playsinline preload="auto"></video>
+    <video class="p5-prichod-klip" muted playsinline preload="auto"></video>
+    <i class="p5-zavoj"></i>
+    <i class="p5-zavoj-horni"></i>
+  </div>
+  <svg class="p5-kruhy3d bez-vstupu" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <svg class="p5-tyden-svg bez-vstupu" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+  <h1 class="sz-nadpis p5-nadpis">Víme, co potřebujete.</h1>
+
+  <div class="p5-cile">
+    <p class="p5-cile-nad">cíl pro pacienta 70&nbsp;kg</p>
+    <p class="sz-cislo p5-cil-e">1&nbsp;900<small>&nbsp;kcal</small></p>
+    <p class="sz-cislo p5-cil-b">70<small>&nbsp;g bílkovin</small></p>
+    <p class="p5-cile-pod">příklad podle ESPEN: 27&nbsp;kcal a&nbsp;1&nbsp;g bílkovin na&nbsp;kilo</p>
+  </div>
+
+  <!-- dva talíře: dráha = cíl (modrošedě), plnění = dnes snědeno, šrafa = co chybí do 75 % -->
+  <figure class="p5-talir p5-t1" style="--p: 58" aria-label="Energie: cíl 1 900 kcal">
+    <svg viewBox="0 0 420 420" aria-hidden="true">
+      <defs>
+        <pattern id="p5-sraf" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="9" class="p5-sraf-cara"/>
+        </pattern>
+      </defs>
+      <circle class="p5-porcelan" cx="210" cy="210" r="204"/>
+      <circle class="p5-dno" cx="210" cy="210" r="146"/>
+      <circle class="p5-draha" cx="210" cy="210" r="176"/>
+      <g class="p5-snezeno" data-krok="1">
+        <circle class="p5-chybi po-kroku" cx="210" cy="210" r="176" pathLength="100" transform="rotate(-90 210 210)"/>
+        <circle class="p5-plneni po-kroku" cx="210" cy="210" r="176" pathLength="100" transform="rotate(-90 210 210)"/>
+      </g>
+      <line class="p5-ryska" x1="52" y1="210" x2="12" y2="210"/>
+      <text class="p5-ryska-popis" x="-10" y="219">75&nbsp;%</text>
+    </svg>
+    <figcaption class="p5-stred"><span class="p5-cil">cíl</span><b>1&nbsp;900</b><span class="p5-jednotka">kcal</span></figcaption>
+  </figure>
+
+  <figure class="p5-talir p5-t2" style="--p: 46" aria-label="Bílkoviny: cíl 70 g">
+    <svg viewBox="0 0 420 420" aria-hidden="true">
+      <circle class="p5-porcelan" cx="210" cy="210" r="204"/>
+      <circle class="p5-dno" cx="210" cy="210" r="146"/>
+      <circle class="p5-draha" cx="210" cy="210" r="176"/>
+      <g class="p5-snezeno" data-krok="1">
+        <circle class="p5-chybi po-kroku" cx="210" cy="210" r="176" pathLength="100" transform="rotate(-90 210 210)"/>
+        <circle class="p5-plneni po-kroku" cx="210" cy="210" r="176" pathLength="100" transform="rotate(-90 210 210)"/>
+      </g>
+      <line class="p5-ryska" x1="52" y1="210" x2="12" y2="210"/>
+      <text class="p5-ryska-popis" x="-10" y="219">75&nbsp;%</text>
+    </svg>
+    <figcaption class="p5-stred"><span class="p5-cil">cíl</span><b>70</b><span class="p5-jednotka">g bílkovin</span></figcaption>
+  </figure>
+
+  <p class="p5-popis">pacient 70&nbsp;kg, příklad podle ESPEN: 27&nbsp;kcal a&nbsp;1&nbsp;g bílkovin na&nbsp;kilo</p>
+
+  <!-- pět dní: osa, dny a ryska 75 % jsou vidět od začátku, na 5.2 se postaví sloupce (snězeno, bylinka) a šrafa k rysce (co chybí, rajče) -->
+  <div class="p5-dny" aria-label="Pět dní po sobě pod 75 % cíle">
+    <svg viewBox="0 0 440 300" aria-hidden="true">
+      <g class="p5-sloupce" data-krok="2">
+        <rect class="p5-mezera po-kroku" x="0"   y="40" width="46" height="36"  style="--d: 0ms"/>
+        <rect class="p5-mezera po-kroku" x="72"  y="40" width="46" height="50"  style="--d: 90ms"/>
+        <rect class="p5-mezera po-kroku" x="144" y="40" width="46" height="25"  style="--d: 180ms"/>
+        <rect class="p5-mezera po-kroku" x="216" y="40" width="46" height="73"  style="--d: 270ms"/>
+        <rect class="p5-mezera po-kroku" x="288" y="40" width="46" height="48"  style="--d: 360ms"/>
+        <rect class="p5-sloupec po-kroku" x="0"   y="76"  width="46" height="174" rx="7" style="--d: 0ms"/>
+        <rect class="p5-sloupec po-kroku" x="72"  y="90"  width="46" height="160" rx="7" style="--d: 90ms"/>
+        <rect class="p5-sloupec po-kroku" x="144" y="65"  width="46" height="185" rx="7" style="--d: 180ms"/>
+        <rect class="p5-sloupec po-kroku" x="216" y="113" width="46" height="137" rx="7" style="--d: 270ms"/>
+        <rect class="p5-sloupec po-kroku" x="288" y="88"  width="46" height="162" rx="7" style="--d: 360ms"/>
+      </g>
+      <line class="p5-hranice" x1="-6" y1="40" x2="346" y2="40"/>
+      <text class="p5-hranice-popis" x="358" y="50">75&nbsp;%</text>
+      <line class="p5-osa" x1="-6" y1="250" x2="346" y2="250"/>
+      <text class="p5-den" x="23" y="290">po</text><text class="p5-den" x="95" y="290">út</text><text class="p5-den" x="167" y="290">st</text>
+      <text class="p5-den" x="239" y="290">čt</text><text class="p5-den" x="311" y="290">pá</text>
+    </svg>
+  </div>
+
+  <!-- upozornění terapeutovi: prázdný kuchyňský bodec čeká od začátku; na 5.3 lísteček vyjede ze štěrbiny tiskárny, utrhne se a spadne na něj -->
+  <div class="p5-alarm">
+    <i class="p5-tyc" aria-hidden="true"></i><i class="p5-podstava" aria-hidden="true"></i>
+    <div class="p5-listek-skupina bez-posunu" data-krok="3">
+      <i class="p5-sterbina" aria-hidden="true"></i>
+      <div class="p5-tisk">
+        <div class="p5-listek">
+          <p class="p5-l1">&lt;&nbsp;75&nbsp;% 5&nbsp;dní</p>
+          <p class="p5-l2">→ nutriční terapeut</p>
+          <p class="p5-l3">protokol EFFORT</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="sz-zdroj p5-zdroj">Cíl podle ESPEN (Gomes et al., Clin Nutr 2018) · 75&nbsp;% za 5&nbsp;dní: protokol EFFORT (Schuetz et al., Lancet 2019)</p>
+  <p class="sz-zdroj p5-stitek">UKÁZKOVÁ DATA</p>
+
+  <script type="application/json" class="poznamky-data">["1:15–1:30 · Honza", "Zaprvé víme, kolik energie a bílkovin pacient potřebuje", "[mezerník] a kolik opravdu dostal.", "[mezerník] Když pět dní po sobě nedosáhne tří čtvrtin,", "[mezerník] nutriční terapeut to ví hned.", "Zdroje: cíl 1 900 kcal a 70 g = příklad pro 70 kg podle ESPEN (Gomes 2018: 27 kcal/kg, aspoň 1 g bílkovin/kg); 75 % za 5 dní = protokol EFFORT (Schuetz 2019). Talíře a sloupce jsou ukázková data."]</script>
+</section>
+
+<!-- 06 · Víme, co vám chutná (Honza). Vše na stisk (data-kroky="4"), nic podle času:
+     6.0 nadpis, karta z aplikace (z talířů za týden nechává vepřové ✗, sní vejce a tvaroh ✓) a vpravo plný talíř shora ·
+     6.1 návrh z jídelníčku FNUSA · 6.2 → rozhoduje terapeut · 6.3 kuchyně: talíř se po soustech dojí, až zbude třetina
+     (3D render media/s06-talir-00…11.png, dokud není, kreslí talíř js/s06-chut.js) · 6.4 talíř ustoupí, přes něj obří ⅓ jídla se vrací. -->
+<section class="slajd" id="s-chut" data-nazev="Víme, co vám chutná" data-kroky="4">
+  <!-- 6.3 kuchyně: za talířem se prolne kuchyně FNUSA ze společného 3D světa, vlevo porcelánový závoj.
+       Když je v media/ klip s06-kuchyne.mp4 (kamera najede k vozíku s vrácenými podnosy), přehraje se místo statického snímku. -->
+  <div class="p6-svet bez-posunu" data-krok="3" aria-hidden="true">
+    <img class="p6-kuchyne po-kroku" src="media/svet-kuchyne.jpg" alt="" decoding="async">
+    <video class="p6-kuchyne-klip" muted playsinline preload="auto"></video>
+    <i class="p6-zavoj"></i>
+  </div>
+
+  <!-- 3D varianta (render R10, když je v media/, zapne ji js/s06-chut.js třídou .p6-hero): dva podnosy shora ve stejném světě
+       jako slajd 5. 6.0 nesnědené vepřové (vlevo) a dojedená vejce s tvarohem (vpravo), popisky přímo u jídla · 6.1 podnos
+       s vepřovým odjede, přijede návrh: palačinky s ovocným tvarohem · 6.2 rozhoduje terapeut · 6.3 kuchyně (klip, talíř se dojí). -->
+  <div class="p6-3d bez-vstupu" aria-hidden="true">
+    <img class="p6-3d-stul" src="media/s06-stul.jpg" alt="" decoding="sync">
+    <img class="p6-3d-podnos p6-3d-vejce" src="media/s06-podnos-vejce.png" alt="" decoding="sync">
+    <img class="p6-3d-podnos p6-3d-vepr" src="media/s06-podnos-vepr.png" alt="" decoding="sync">
+    <img class="p6-3d-podnos p6-3d-palac" src="media/s06-podnos-palacinky.png" alt="" decoding="sync">
+    <svg class="p6-3d-ar" viewBox="0 0 1920 1080"></svg>
+    <i class="p6-3d-zavoj"></i>
+  </div>
+  <p class="p6-3d-stitek p6-st-nechava bez-posunu" data-jen-krok="0"><span class="p6-co">Nechává:</span> <b>vepřové</b>
+    <svg class="p6-ikona p6-ne" viewBox="0 0 40 40" role="img" aria-label="ne"><path d="M11 11L29 29M29 11L11 29"/></svg></p>
+  <p class="p6-3d-stitek p6-st-sni bez-posunu" data-jen-krok="0,1,2"><span class="p6-co">Sní:</span> <b>vejce, tvaroh</b>
+    <svg class="p6-ikona p6-ano" viewBox="0 0 40 40" role="img" aria-label="ano"><path d="M8 21L16 29L32 11"/></svg></p>
+  <div class="p6-3d-stitek p6-st-navrh bez-posunu" data-jen-krok="1,2">
+    <p class="p6-navrh-nad">Návrh z&nbsp;jídelníčku FNUSA</p>
+    <p class="p6-navrh-jidlo"><span>palačinky s&nbsp;ovocným tvarohem</span></p>
+    <p class="p6-navrh-pod">≈ stejně bílkovin jako vepřová pečeně</p>
+  </div>
+  <p class="p6-3d-terapeut bez-posunu" data-jen-krok="2">→ rozhoduje terapeut</p>
+  <p class="p6-3d-ukazka bez-vstupu">UKÁZKOVÁ DATA</p>
+
+  <h1 class="sz-nadpis p6-nadpis">Víme, co vám chutná.</h1>
+
+  <!-- karta z aplikace: profil pacienta z talířů za týden, návrh jídla, terapeut -->
+  <div class="p6-karta" aria-label="Profil pacienta z aplikace, ukázková data">
+    <div class="p6-hlava">
+      <span class="p6-titulek">Z&nbsp;talířů za týden</span>
+      <span class="p6-ukazka">Ukázková data</span>
+    </div>
+    <p class="p6-radek p6-r1"><span class="p6-co">Nechává:</span> vepřové
+      <svg class="p6-ikona p6-ne" viewBox="0 0 40 40" role="img" aria-label="ne"><path d="M11 11L29 29M29 11L11 29"/></svg></p>
+    <p class="p6-radek p6-r2"><span class="p6-co">Sní:</span> vejce, tvaroh
+      <svg class="p6-ikona p6-ano" viewBox="0 0 40 40" role="img" aria-label="ano"><path d="M8 21L16 29L32 11"/></svg></p>
+
+    <div class="p6-navrh" data-krok="1">
+      <p class="p6-navrh-nad">Návrh z&nbsp;jídelníčku FNUSA</p>
+      <p class="p6-navrh-jidlo"><span class="po-kroku">palačinky s&nbsp;ovocným tvarohem</span></p>
+      <p class="p6-navrh-pod">≈ stejně bílkovin jako vepřová pečeně</p>
+    </div>
+    <p class="p6-terapeut" data-krok="2">→ rozhoduje terapeut</p>
+  </div>
+
+  <!-- talíř: od začátku plný, na 6.3 se dojí po soustech, na 6.4 ustoupí a přes něj přijde ⅓ -->
+  <div class="p6-talir-obal" aria-hidden="true">
+    <svg class="p6-talir" viewBox="0 0 400 400">
+      <circle class="p6-okraj" cx="200" cy="200" r="190"/>
+      <circle class="p6-dno" cx="200" cy="200" r="146"/>
+      <g class="p6-jidlo"></g>
+      <g class="p6-drobky"></g>
+    </svg>
+  </div>
+  <div class="p6-tretina" data-krok="4">
+    <p class="sz-cislo">⅓</p>
+    <p class="p6-tretina-popis">jídla se vrací</p>
+  </div>
+
+  <p class="sz-zdroj">⅓: zadání výzvy (studie z&nbsp;Itálie a&nbsp;Libanonu), Favaretto et al., Nutrients 2026 (31&nbsp;%) · návrh: jídelníček FNUSA 23.–29.&nbsp;11. · talíř a kuchyně: 3D model</p>
+
+  <script type="application/json" class="poznamky-data">["1:30–1:52 · Honza", "Zadruhé víme, co mu chutná. Každý talíř ukáže, co nechává a co sní,", "[mezerník] a aplikace z jídelníčku navrhne jídlo, které bude jíst a které mu bílkoviny dodá.", "[mezerník] Rozhoduje terapeut.", "[mezerník] A kuchyně vidí, co se vrací.", "[mezerník] V nemocnicích je to zhruba třetina jídla.", "Zdroje: ⅓ = zadání výzvy (slajd 9, studie z Itálie a Libanonu), Padova 30,7 % (Favaretto 2026). Návrh: skutečná jídla z jídelníčku FNUSA 23.–29. 11., dieta 3 (vepřová pečeně selská vs. palačinky s ovocným tvarohem, bílkoviny podobné). Profil pacienta je ukázka."]</script>
+</section>
+
+<!-- 07 · Funguje to (Honza). Vše na stisk (data-kroky="3"), nic podle času:
+     7.0 nadpis a stolek (3D) nebo skutečná fotka z vážení ve FNUSA · 7.1 od oka · 7.2 jen fotka · 7.3 s váhou.
+     Jedna metrika pro všechny tři: kolik odhadů sedí s váhou do ±10 %. Displej jako modře podsvícená váha ESW procenta „dováží“
+     a naskočí STABILNÍ, pod ním odkud číslo je. Čísla jsou jen tady (data-cil, v %): od oka 28 % (Favaretto 2026, Padova,
+     362 podnosů), jen fotka 8 % (1 z 12 nádob, náš test přes Claude API 28. 11., záložní slajd 95), s váhou 100 % (celkové gramy). -->
+<section class="slajd" id="s-funguje" data-nazev="Funguje to" data-kroky="3">
+  <!-- 3D varianta (render R11, když je v media/, zapne ji js/s07-funguje.js třídou .p7-hero): stolek shora ve stejném světě
+       jako slajdy 5 a 6, vlevo vytištěná skutečná fotka z vážení, uprostřed talíř „jen fotka“ (hledáček a obrysy odhadu z fotky),
+       vpravo stejný talíř na váze ESW. Řádky s displeji se posadí pod talíře. -->
+  <div class="p7-3d bez-vstupu" aria-hidden="true">
+    <img class="p7-3d-stul" src="media/s07-stul.jpg" alt="" decoding="sync">
+    <svg class="p7-3d-ar" viewBox="0 0 1920 1080"></svg>
+    <i class="p7-3d-zavoj"></i>
+  </div>
+
+  <h1 class="sz-nadpis p7-nadpis">Funguje to.</h1>
+
+  <!-- skutečné měření: fotka (nebo video, viz MEDIA v js) -->
+  <figure class="p7-mereni">
+    <img class="p7-foto" src="media/s07-vazeni.jpg" alt="Porce frikasé se špeclemi na kuchyňské váze v kuchyni FNUSA">
+    <video class="p7-video" muted playsinline preload="auto" hidden></video>
+    <i class="p7-pravda" aria-hidden="true"></i><!-- rámeček kolem skutečného displeje váhy: proti němu se měří -->
+
+    <figcaption class="p7-cip"><span class="p7-cip-text">Foto · vážení porce · FNUSA</span></figcaption>
+  </figure>
+
+  <p class="p7-nad">Sedí s&nbsp;<span class="snedeno">váhou</span> do ±10&nbsp;%</p>
+  <!-- tři váhy jsou vidět od začátku vypnuté (tmavý displej, nesvítící segmenty); na stisk se jedna rozsvítí a dováží procenta -->
+  <div class="p7-radek p7-oko bez-posunu" data-krok="1" data-cil="28">
+    <p class="p7-co">od oka</p>
+    <span class="p7-pruh po-kroku"></span>
+    <div class="lcd p7-lcd po-kroku"><span class="lcd-cislo p7-hodnota" data-duch="888">28</span><span class="lcd-jednotka">%</span><span class="lcd-stav">STABILNÍ</span></div>
+    <p class="p7-odkud po-kroku">Padova · 362 podnosů</p>
+  </div>
+  <div class="p7-radek p7-fotka bez-posunu" data-krok="2" data-cil="8">
+    <p class="p7-co">jen fotka</p>
+    <span class="p7-pruh po-kroku"></span>
+    <div class="lcd p7-lcd po-kroku"><span class="lcd-cislo p7-hodnota" data-duch="888">8</span><span class="lcd-jednotka">%</span><span class="lcd-stav">STABILNÍ</span></div>
+    <p class="p7-odkud po-kroku">náš test · 12 nádob</p>
+  </div>
+  <div class="p7-radek p7-vaha bez-posunu" data-krok="3" data-cil="100">
+    <p class="p7-co">s&nbsp;váhou</p>
+    <span class="p7-pruh po-kroku"></span>
+    <div class="lcd p7-lcd po-kroku"><span class="lcd-cislo p7-hodnota" data-duch="888">100</span><span class="lcd-jednotka">%</span><span class="lcd-stav">STABILNÍ</span></div>
+    <p class="p7-odkud po-kroku">celkem · váha</p>
+  </div>
+
+  <p class="sz-zdroj p7-zdroj">Sedí s&nbsp;váhou do ±10&nbsp;%: od oka 28&nbsp;% Favaretto et&nbsp;al., Nutrients 2026 (Padova, 362&nbsp;podnosů) · jen fotka 8&nbsp;% = 1 z&nbsp;12 nádob, náš test přes Claude API 28.&nbsp;11.&nbsp;2026 · s&nbsp;váhou celkové gramy</p>
+
+  <script type="application/json" class="poznamky-data">["1:52–2:12 · Honza", "Kolik odhadů sedí s váhou, s tolerancí deset procent?", "[mezerník] Od oka jen 28 procent. Změřili to v Padově na 362 podnosech.", "[mezerník] Samotná fotka v našem testu 8 procent, jedna nádoba z dvanácti.", "[mezerník] S váhou sto procent: celkové gramy máme přesně.", "Zdroje: od oka 28 % odhadů sester do ±10 %: Favaretto et al., Nutrients 2026 (Padova, 362 podnosů). Jen fotka 8 % = 1 z 12 nádob do ±10 %: náš test přes Claude API, 28. 11. 2026 (podklady/test-api/vysledky.json, záložní slajd 95). S váhou 100 % = celkové gramy přesně, rozdělení na složky jsme neověřovali (proto „celkem“)."]</script>
+</section>
+
+<!-- 08 · Jak to děláme (Ondra). Jedna scéna, každý stisk ji přestaví (CSS podle data-k v css/s08-jak.css, data-kroky="4"):
+     8.0 obří podnos shora jako hero vpravo, vlevo nadpis · 8.1 obrysy masa a brambor a velké štítky zbytků ·
+     8.2 zleva dole najede Honzova váha (media/s07-vaha.png), displej dováží 108 g; mezi podnosem a váhou obří řádky spojení ·
+     8.3 obojí se stáhne doleva, řádky se složí do záznamu na stoh dřívějších podnosů (InterSystems IRIS), přes FHIR najede tablet
+         se skutečnou obrazovkou aplikace (media/app-pacient.png) · 8.4 vše se ztlumí a stáhne za hranici NEMOCNICE, ven vyjede jen
+         kruhový výřez talíře, obří věta. Hero podnosu a tablet jsou rendery ze společného 3D světa (media/hero-podnos.png, media/hero-tablet.png, polohy v .json). -->
+<section class="slajd" id="s-jak" data-nazev="Jak to děláme" data-kroky="4">
+  <p class="sz-nad">Jak to děláme</p>
+  <h1 class="sz-nadpis jak-nadpis">Kamera,<br>váha,<br>paměť.</h1>
+  <div class="jak-veta bez-vstupu">
+    <p class="jak-v1">Ven jde jen talíř.</p>
+    <p class="jak-v2">Pacienta zná jen nemocnice.</p>
+  </div>
+
+  <div class="jak-svet bez-vstupu">
+    <!-- hero: talíř (podnos) shora, obrysy a štítky zbytků -->
+    <div class="jak-hero">
+      <img class="jak-hero-img" src="media/hero-podnos.png" alt="Podnos FNUSA shora se zbytky: maso, brambory, lísteček" width="1300" height="867" decoding="async">
+      <svg class="jak-obrysy" viewBox="0 0 2400 1600" width="1300" height="867" aria-hidden="true">
+        <defs>
+          <mask id="jak-m-maso" maskUnits="userSpaceOnUse" x="0" y="0" width="2400" height="1600"><path class="jak-odhal" pathLength="1" d="M1316 880C1310 760 1420 676 1560 676C1700 676 1830 760 1828 890C1826 1010 1720 1094 1570 1094C1430 1094 1322 1000 1316 880Z"/></mask>
+          <mask id="jak-m-bramb" maskUnits="userSpaceOnUse" x="0" y="0" width="2400" height="1600"><path class="jak-odhal jak-odhal-2" pathLength="1" d="M1120 790C1116 680 1190 590 1296 590C1400 590 1478 680 1478 790C1478 900 1400 994 1296 994C1190 994 1124 900 1120 790Z"/></mask>
+        </defs>
+        <path class="jak-obrys" mask="url(#jak-m-maso)" d="M1316 880C1310 760 1420 676 1560 676C1700 676 1830 760 1828 890C1826 1010 1720 1094 1570 1094C1430 1094 1322 1000 1316 880Z"/>
+        <path class="jak-obrys" mask="url(#jak-m-bramb)" d="M1120 790C1116 680 1190 590 1296 590C1400 590 1478 680 1478 790C1478 900 1400 994 1296 994C1190 994 1124 900 1120 790Z"/>
+      </svg>
+      <p class="jak-stitek jak-st-maso">maso · ⅔ zbytků</p>
+      <p class="jak-stitek jak-st-bramb">brambory · ⅓ zbytků</p>
+      <p class="jak-rika jak-rika-foto">fotka řekne co</p>
+    </div>
+
+    <!-- váha ESW s kbelíkem (render od Honzy), čísla v jejím displeji -->
+    <div class="jak-vaha">
+      <img src="media/s07-vaha.png" alt="Kuchyňská váha s kbelíkem na zbytky" width="1000" height="750" decoding="async">
+      <div class="jak-displej" aria-label="Displej váhy 108 g"><span class="jak-stav">STABILNÍ</span><span class="jak-lcd-cislo">108</span><span class="jak-lcd-g">g</span></div>
+      <p class="jak-rika jak-rika-vaha">váha řekne kolik</p>
+    </div>
+
+    <!-- InterSystems IRIS: stoh dřívějších zvážených podnosů -->
+    <div class="jak-stoh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="jak-iris-nazev"><b>InterSystems IRIS</b><span>každý zvážený podnos zpřesní další odhad</span></p>
+
+    <!-- obří řádky spojení; v kroku 3 se složí do záznamu na stoh -->
+    <div class="jak-radky">
+      <p class="jak-radky-hlava">PODNOS 23</p>
+      <div class="jak-radek"><span class="jr-co">maso</span><span class="jr-foto">⅔</span><span class="jr-krat">×&nbsp;108&nbsp;g</span><span class="jr-rovno">=</span><span class="jr-vysl">72&nbsp;g</span></div>
+      <div class="jak-radek"><span class="jr-co">brambory</span><span class="jr-foto">⅓</span><span class="jr-krat">×&nbsp;108&nbsp;g</span><span class="jr-rovno">=</span><span class="jr-vysl">36&nbsp;g</span></div>
+      <p class="jak-vysvetleni">podíl ze zbytků podle fotky × kolik ukázala váha</p>
+    </div>
+
+    <!-- FHIR a tablet se skutečnou obrazovkou aplikace -->
+    <div class="jak-fhir" aria-hidden="true"><i></i><span>FHIR</span></div>
+    <div class="jak-tablet">
+      <img class="jak-tablet-img" src="media/hero-tablet.png" alt="" width="1000" height="750" decoding="async">
+      <img class="jak-tablet-displej" src="media/app-pacient.png" alt="Aplikace Dosyta: pacient, co mu chybí a co mu dát" width="1180" height="820" decoding="async">
+      <p class="jak-rika jak-rika-tablet">lékař a terapeut vidí, co pacientovi chybí</p>
+    </div>
+  </div>
+
+  <!-- 8.4 hranice a výřez talíře venku -->
+  <div class="jak-hranice bez-vstupu" aria-hidden="true">
+    <i></i>
+    <p class="jak-zona jak-zona-nem">Nemocnice</p>
+    <p class="jak-zona jak-zona-ven">Ven</p>
+  </div>
+  <div class="jak-vyrez bez-vstupu">
+    <div class="jak-vyrez-kruh" role="img" aria-label="Kruhový výřez talíře"></div>
+    <p class="jak-rika">jen výřez talíře, bez lístečku a jména</p>
+  </div>
+
+  <script type="application/json" class="poznamky-data">["2:12–2:34 · Ondra", "Technicky:", "[mezerník] 3D kamera změří objem,", "[mezerník] váha gramy", "[mezerník] a každý zvážený podnos si pamatuje InterSystems IRIS, takže se odhad zpřesňuje.", "[mezerník] Ven jde jen anonymní výřez talíře. S pacientem ho spojí až nemocnice uvnitř, podle kódu z lístečku."]</script>
+</section>
+
+<!-- 08n · Kde to uvidí (Ondra). Hned po slajdu 8 (datová cesta). Vše na stisk (data-kroky="1"), nic podle času:
+     8n.0 obří „Rovnou v NISu.“ a v rámečku monitoru karta pacienta, jak ji v novém NIS FNUSA (webový klient) otevře lékař:
+          modrošedé okno, horní lišta s otevřenou kartou pacienta, dvouřádkové záhlaví pacienta se štítky, sbalené levé menu,
+          panel se záložkami (aktivní „Sledování nutrice ×“ bílá se zeleným podtržením), lišta nástrojů modulu (Po podáních,
+          Včetně léků bez nutrice, Obnovit), oranžové upozornění (5. den pod 75 % cíle → nutriční terapeut, protokol EFFORT,
+          tlačítko Žádanka o nutriční intervenci), řádek s datem a přepínačem kJ | kcal, sekce „Příjem nutričních složek“
+          (tabulka Typ, Položka, Snědl, Datum a čas, Energie v kcal, Bílkoviny (proteiny) [g], Akce) a „Nutriční souhrn“.
+          Ve sloupci Snědl u oběda je odhad 50 % přeškrtnutý a vedle změřená hodnota z Dosyty 69 %, pod řádkem podrobnost
+          „zdroj: Dosyta · FHIR NutritionIntake · lísteček 4127“ se složkami, vpravo nahoře „Poslední změna: Dosyta 29.11.2026 12:58“ ·
+     8n.1 monitor ustoupí doleva, zprava najede telefon s aplikací pro pacienta, nadpis se doplní „… a pacient to vidí taky.“
+     Vzhled je simulace podle veřejné dokumentace výrobce (snímky obrazovky „Sledování nutrice WFE“, „Karta pacienta WFE“,
+     „Ordinace WFE“, „Ambulance WFE“, „Pacientská dieta WFE“, „Druhá vrstva WFE RDG“; zdroje a popis v podklady/nis-reserse.md):
+     žádné logo, název produktu ani ochranná známka, v levém horním rohu štítek „Simulace · ukázková data“. Pacient je smyšlený.
+     Názvy záložek, sekcí a sloupců jsou skutečné z modulu Sledování nutrice („U záznamů diet lze editovat procenta konzumované diety
+     ve sloupci Snědl“, 0/25/50/100 %). Pole snědeno ¼–celá porce: nový NIS FNUSA, smlouva Tsm/2026/060, požadavek P.1146.
+     Čísla jsou z ukázkových dat aplikace (aplikace/data.js, Jaroslav N., lísteček 4127, cíl 2 000 kcal a 74 g bílkovin) ve stavu po ukázce
+     na slajdu 7 (dnešní oběd = 3D talíř, váha 108 g): snídaně 82 % (520 kcal, 22,6 g), oběd 69 % (482,0 kcal, 24,8 g; pečeně 52 %,
+     brambory 79 %), svačina 70 % (84 kcal, 4,2 g), večeře 71 % (390,5 kcal, 14,75 g); dnes 1 476,5 → 1 477 kcal (74 %) a 66,35 → 66 g bílkovin (90 %),
+     5. den pod 75 %. Obrazovka NIS je samostatná komponenta (třídy ns-*, proměnné --ns-* v css/s08-nis.css). -->
+<section class="slajd" id="s-nis" data-nazev="Kde to uvidí" data-kroky="1">
+  <p class="sz-nad">Kde to uvidí</p>
+  <h1 class="sz-nadpis nis-nadpis">Rovnou v&nbsp;NISu.</h1>
+  <p class="nis-pod" data-jen-krok="0">U&nbsp;karty pacienta: co jedl a&nbsp;co nejedl.</p>
+  <p class="nis-pod2" data-krok="1">… a&nbsp;pacient to vidí taky.</p>
+
+  <!-- monitor s NISem; vnější obal dostává vstup slajdu, vnitřní ustupuje v kroku 1 -->
+  <div class="nis-obal">
+    <div class="nis-monitor">
+      <!-- ===== komponenta NIS (ns-*): karta pacienta, jak ji otevře lékař, modul Sledování nutrice ===== -->
+      <div class="ns" role="img" aria-label="Simulace webového klienta nemocničního informačního systému s ukázkovými daty: karta pacienta Jaroslav N., kterou má otevřenou lékař, záložka Sledování nutrice. V tabulce Příjem nutričních složek je ve sloupci Snědl u oběda místo odhadu 50 % změřená hodnota z Dosyty: 69 %, 482 kcal a 25 g bílkovin, vepřová pečeně jen z 52 %. Upozornění: 5. den pod 75 % cíle, nutriční terapeut, tlačítko Žádanka o nutriční intervenci. Nutriční souhrn: energie 1 477 z 2 000 kcal, 74 % plánu, bílkoviny 66 z 74 g, 90 % plánu.">
+        <svg class="ns-sprite" aria-hidden="true" width="0" height="0">
+          <symbol id="ns-i-domu" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></symbol>
+          <symbol id="ns-i-hledat" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3"/></symbol>
+          <symbol id="ns-i-oko" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+          <symbol id="ns-i-zavrit" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+          <symbol id="ns-i-dolu" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+          <symbol id="ns-i-nahoru" viewBox="0 0 24 24"><path d="m6.5 14.5 5.5-5.5 5.5 5.5"/></symbol>
+          <symbol id="ns-i-uzivatel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="10.2" r="3"/><path d="M6.6 18.2c1.3-2 3.1-3 5.4-3s4.1 1 5.4 3"/></symbol>
+          <symbol id="ns-i-napoveda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8v.4M12 16.9v.1"/></symbol>
+          <symbol id="ns-i-alarm" viewBox="0 0 24 24"><path d="M7 17v-4.5a5 5 0 0 1 10 0V17M4.5 17h15v3h-15ZM12 3.5V5M5.2 6.2l1 1M18.8 6.2l-1 1"/></symbol>
+          <symbol id="ns-i-zvonek" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15ZM10 20.5h4"/></symbol>
+          <symbol id="ns-i-muz" viewBox="0 0 24 24"><circle cx="10" cy="14" r="4.5"/><path d="M13.3 10.7 18 6M14 6h4v4"/></symbol>
+          <symbol id="ns-i-otaznik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.1c-.7.4-1.1.8-1.1 1.6v.3M12 16.6v.1" stroke="#cfd8dc" stroke-width="2.2"/></symbol>
+          <symbol id="ns-i-luzko" viewBox="0 0 24 24"><path d="M3 6v13M3 15.5h18V19M21 15.5V13a3 3 0 0 0-3-3h-7v5.5"/><circle cx="7" cy="12" r="1.8"/></symbol>
+          <symbol id="ns-i-pribor" viewBox="0 0 24 24"><path d="M7 3.5v17M4.5 3.5V8a2.5 2.5 0 0 0 5 0V3.5M16.5 20.5V3.5c-2.2 1.2-3.5 4-3.5 8h3.5"/></symbol>
+          <!-- levé menu -->
+          <symbol id="ns-i-zpravy" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6ZM14 3.5v4h4M12 10.5v6M9 13.5h6"/></symbol>
+          <symbol id="ns-i-pozadavky" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6ZM14 3.5v4h4M9 14h6M12.6 11.4 15.2 14l-2.6 2.6"/></symbol>
+          <symbol id="ns-i-lab" viewBox="0 0 24 24"><path d="M7.5 4v12a2 2 0 0 0 4 0V4M13.5 4v12a2 2 0 0 0 4 0V4M6.2 4h6.6M12.2 4h6.6M7.5 11h4M13.5 13h4"/></symbol>
+          <symbol id="ns-i-ordinace" viewBox="0 0 24 24"><path d="M3.5 6.5h7M3.5 12h5M3.5 17.5h5M13 16.5l5-5a2.6 2.6 0 0 1 3.7 3.7l-5 5a2.6 2.6 0 0 1-3.7-3.7ZM15.5 14l3.7 3.7"/></symbol>
+          <symbol id="ns-i-nutrice" viewBox="0 0 24 24"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0ZM9 3.8c-.9 1 .9 2.2 0 3.6M12.5 3.8c-.9 1 .9 2.2 0 3.6M16 3.8c-.9 1 .9 2.2 0 3.6"/></symbol>
+          <symbol id="ns-i-teplotka" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l3.5-4 3 2.5L19 7"/></symbol>
+          <symbol id="ns-i-rx" viewBox="0 0 24 24"><path d="M6.5 20V4h5a3.5 3.5 0 0 1 0 7h-5M10.5 11l8 9.5M18.5 13.5 12.8 20"/></symbol>
+          <symbol id="ns-i-tecky" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+          <symbol id="ns-i-menu-ukazat" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9 4v16M12.8 9.4 15.4 12l-2.6 2.6"/></symbol>
+          <!-- panel a nástroje -->
+          <symbol id="ns-i-zmensit" viewBox="0 0 24 24"><path d="M14 10l6-6M14 10V5.6M14 10h4.4M10 14l-6 6M10 14v4.4M10 14H5.6"/></symbol>
+          <symbol id="ns-i-zvetsit" viewBox="0 0 24 24"><path d="M14 10l6-6M20 4h-4.4M20 4v4.4M10 14l-6 6M4 20h4.4M4 20v-4.4"/></symbol>
+          <symbol id="ns-i-podani" viewBox="0 0 24 24"><path d="M3.5 15h3l3.5 2h5a1.5 1.5 0 0 0 0-3h-3M6.5 15v5h-3M15.5 15.5l3.6-2.1a1.5 1.5 0 0 1 1.5 2.6l-5.1 3.4-1 .4M12 3.5v7.5M9 6.5l3-3 3 3"/></symbol>
+          <symbol id="ns-i-bez-nutrice" viewBox="0 0 24 24"><path d="M3.8 12.6l4.8-4.8a3 3 0 0 1 4.2 4.2L8 16.8a3 3 0 0 1-4.2-4.2ZM6.2 10.2l4.2 4.2"/><circle cx="17" cy="16.5" r="3.8"/><path d="m14.3 19.2 5.4-5.4"/></symbol>
+          <symbol id="ns-i-obnovit" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13.1 5M4.5 12a7.5 7.5 0 0 1 13.1-5M17.8 3.4V7h-3.6M6.2 20.6V17h3.6"/></symbol>
+          <symbol id="ns-i-kalendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+          <symbol id="ns-i-kalendar-den" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><rect x="10" y="13" width="4" height="3.5" fill="currentColor" stroke="none"/></symbol>
+          <symbol id="ns-i-2vlevo" viewBox="0 0 24 24"><path d="m12 6-6 6 6 6M18 6l-6 6 6 6"/></symbol>
+          <symbol id="ns-i-vlevo" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+          <symbol id="ns-i-vpravo" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+          <symbol id="ns-i-na-konec" viewBox="0 0 24 24"><path d="M4 12h11.5M11.5 8l4 4-4 4M19.5 6v12"/></symbol>
+          <symbol id="ns-i-varovani" viewBox="0 0 24 24"><path d="M12 4.2 21 19.5H3ZM12 10v4.5M12 17.1v.1"/></symbol>
+          <symbol id="ns-i-kos" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13M10.5 10.5v6M13.5 10.5v6"/></symbol>
+        </svg>
+
+        <!-- horní lišta: štítek simulace (místo loga), domů, Vyhledat, otevřená karta pacienta; vpravo pracoviště, uživatel (lékař), nápověda, upozornění -->
+        <div class="ns-lista">
+          <span class="ns-sim">Simulace · ukázková data</span>
+          <svg class="ns-i"><use href="#ns-i-domu"/></svg>
+          <span class="ns-hledat"><svg class="ns-i"><use href="#ns-i-hledat"/></svg>Vyhledat</span>
+          <span class="ns-karta-tab"><svg class="ns-i ns-oko"><use href="#ns-i-oko"/></svg><span><b>N.</b> Jaroslav</span><svg class="ns-i ns-x"><use href="#ns-i-zavrit"/></svg></span>
+          <span class="ns-lista-vpravo">
+            <span class="ns-kod-tmavy">INT-B</span><span>II. interní klinika</span><svg class="ns-i ns-sipka"><use href="#ns-i-dolu"/></svg>
+            <span class="ns-uziv"><svg class="ns-i"><use href="#ns-i-uzivatel"/></svg>lékař · INT-B</span><svg class="ns-i ns-sipka"><use href="#ns-i-dolu"/></svg>
+            <svg class="ns-i ns-i-lista-mala"><use href="#ns-i-napoveda"/></svg>
+            <svg class="ns-i ns-i-lista-mala"><use href="#ns-i-alarm"/></svg>
+            <span class="ns-zvonek"><svg class="ns-i ns-i-lista-mala"><use href="#ns-i-zvonek"/></svg><i>3</i></span>
+          </span>
+        </div>
+
+        <!-- záhlaví pacienta (dva řádky jako v nových návodech): jméno, pohlaví a věk, rizikový štítek, pojišťovna; míry, lůžko, dieta, diagnóza, hospitalizace -->
+        <div class="ns-pacient">
+          <p class="ns-pac-1">
+            <span class="ns-jmeno"><b>N.</b> Jaroslav</span>
+            <span class="ns-vek"><span class="ns-pohlavi"><svg class="ns-i"><use href="#ns-i-muz"/></svg></span>78 let</span>
+            <span class="ns-par"><span class="ns-stitek ns-stitek-cerveny">NRS 3</span>nutriční riziko</span>
+            <span class="ns-stitek">111<svg class="ns-i ns-otaznik"><use href="#ns-i-otaznik"/></svg></span>
+          </p>
+          <p class="ns-pac-2">
+            <span>176 cm/74 kg</span>
+            <span class="ns-par"><svg class="ns-i"><use href="#ns-i-luzko"/></svg>12/3</span>
+            <span class="ns-par"><svg class="ns-i"><use href="#ns-i-pribor"/></svg>3 - racionální</span>
+            <span class="ns-par"><span class="ns-stitek">J189</span>Pneumonie</span>
+            <span class="ns-par"><span class="ns-stitek">INT-B</span>hosp: INT-B - 23.11.2026, 7. den</span>
+          </p>
+        </div>
+
+        <div class="ns-telo">
+          <!-- levé menu (sbalené, jen ikony): zprávy, požadavky, LAB, ordinace, sledování nutrice, teplotka, recepty, další; dole ukázat menu -->
+          <div class="ns-menu" aria-hidden="true">
+            <svg class="ns-i"><use href="#ns-i-zpravy"/></svg>
+            <svg class="ns-i"><use href="#ns-i-pozadavky"/></svg>
+            <svg class="ns-i"><use href="#ns-i-lab"/></svg>
+            <svg class="ns-i"><use href="#ns-i-ordinace"/></svg>
+            <svg class="ns-i ns-menu-aktivni"><use href="#ns-i-nutrice"/></svg>
+            <svg class="ns-i"><use href="#ns-i-teplotka"/></svg>
+            <svg class="ns-i"><use href="#ns-i-rx"/></svg>
+            <svg class="ns-i"><use href="#ns-i-tecky"/></svg>
+            <svg class="ns-i ns-menu-dole"><use href="#ns-i-menu-ukazat"/></svg>
+          </div>
+
+          <div class="ns-panel">
+            <div class="ns-zalozky">
+              <span class="ns-aktivni">Sledování nutrice<svg class="ns-i ns-x"><use href="#ns-i-zavrit"/></svg></span>
+              <span>Vše</span><span>Dekurzy</span><span>Lék. dokumentace</span><span>Konzilia</span><span>LAB</span><span>Ošetřovatelská dokumentace</span><span>Ordinace</span>
+              <span class="ns-zal-vpravo"><svg class="ns-i"><use href="#ns-i-zmensit"/></svg><svg class="ns-i"><use href="#ns-i-zvetsit"/></svg></span>
+            </div>
+
+            <div class="ns-nastroje">
+              <span><svg class="ns-i"><use href="#ns-i-podani"/></svg>Po podáních</span>
+              <span><svg class="ns-i"><use href="#ns-i-bez-nutrice"/></svg>Včetně léků bez nutrice</span>
+              <span><svg class="ns-i"><use href="#ns-i-obnovit"/></svg>Obnovit</span>
+              <svg class="ns-i"><use href="#ns-i-tecky"/></svg>
+            </div>
+
+            <!-- upozornění jako skutečný oranžový pruh pod lištou nástrojů; pravidlo protokolu EFFORT počítá Dosyta -->
+            <p class="ns-varovani"><svg class="ns-i"><use href="#ns-i-varovani"/></svg><span><b>5. den pod 75&nbsp;% cíle → nutriční terapeut</b> (protokol EFFORT). Nechává maso 5 dní po sobě.</span><span class="ns-tlacitko"><svg class="ns-i"><use href="#ns-i-zpravy"/></svg>Žádanka o nutriční intervenci</span></p>
+
+            <div class="ns-datum-radek">
+              <span class="ns-datum">29.11.2026<svg class="ns-i"><use href="#ns-i-kalendar"/></svg></span>
+              <b>09:00 - 30.11.2026 8:59</b>
+              <b>neděle</b>
+              <span class="ns-sipky"><svg class="ns-i"><use href="#ns-i-2vlevo"/></svg><svg class="ns-i"><use href="#ns-i-vlevo"/></svg><svg class="ns-i"><use href="#ns-i-kalendar-den"/></svg><svg class="ns-i"><use href="#ns-i-vpravo"/></svg><svg class="ns-i"><use href="#ns-i-na-konec"/></svg></span>
+              <b>akt. epizoda</b>
+              <span class="ns-prepinac"><i>kJ</i><i class="ns-zap">kcal</i></span>
+              <span class="ns-zmena">Poslední změna: Dosyta&nbsp;&nbsp;29.11.2026 12:58</span>
+            </div>
+
+            <div class="ns-obsah">
+              <!-- Příjem nutričních složek: diety z jídelníčku, sloupec Snědl (0/25/50/100 %) vyplní Dosyta změřenou hodnotou -->
+              <div class="ns-sekce">
+                <p class="ns-sekce-hlava"><b>Příjem nutričních složek</b><svg class="ns-i"><use href="#ns-i-nahoru"/></svg></p>
+                <table class="ns-tab ns-prijem">
+                  <colgroup><col style="width:56px"><col><col style="width:96px"><col style="width:128px"><col style="width:112px"><col style="width:172px"><col style="width:46px"></colgroup>
+                  <thead><tr><th>Typ</th><th>Položka</th><th>Snědl</th><th>Datum a čas</th><th>Energie v kcal</th><th>Bílkoviny (proteiny) [g]</th><th>Akce</th></tr></thead>
+                  <tbody>
+                    <tr><td class="ns-ro">Dieta</td><td class="ns-ro">č.3 (racionální) - Snídaně - rohlíky, tvarohová pomazánka, kakao</td><td class="ns-snedl">82%</td><td></td><td class="ns-c">520,00</td><td class="ns-c">22,60</td><td class="ns-akce"><svg class="ns-i"><use href="#ns-i-kos"/></svg></td></tr>
+                    <tr class="ns-vybrany"><td class="ns-ro">Dieta</td><td class="ns-ro">č.3 (racionální) - Oběd - polévka, vepřová pečeně, brambory, kapusta</td><td class="ns-snedl"><s>50%</s> <b>69%</b><svg class="ns-kurzor" viewBox="0 0 16 24" aria-hidden="true"><path d="M1 1v18.5l4.6-4.3 3.1 7 3-1.3-3-6.9H15Z"/></svg></td><td>29.11.2026&nbsp;&nbsp;12:58</td><td class="ns-c">482,00</td><td class="ns-c">24,80</td><td class="ns-akce"><svg class="ns-i"><use href="#ns-i-kos"/></svg></td></tr>
+                    <tr class="ns-detail"><td></td><td colspan="6"><span>zdroj: <b>Dosyta</b> · FHIR NutritionIntake · lísteček 4127</span><span>polévka 100 % · <b class="ns-malo">vepřová pečeně 52 %</b> · brambory 79 % · kapusta 100 %</span></td></tr>
+                    <tr><td class="ns-ro">Dieta</td><td class="ns-ro">č.3 (racionální) - Svačina - jogurt</td><td class="ns-snedl">70%</td><td></td><td class="ns-c">84,00</td><td class="ns-c">4,20</td><td class="ns-akce"><svg class="ns-i"><use href="#ns-i-kos"/></svg></td></tr>
+                    <tr><td class="ns-ro">Dieta</td><td class="ns-ro">č.3 (racionální) - Večeře - švédská pomazánka, chléb, banán</td><td class="ns-snedl">71%</td><td></td><td class="ns-c">390,50</td><td class="ns-c">14,75</td><td class="ns-akce"><svg class="ns-i"><use href="#ns-i-kos"/></svg></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Nutriční souhrn: příjem za den proti dennímu plánu (cíl 2 000 kcal, 74 g bílkovin) -->
+              <div class="ns-sekce">
+                <p class="ns-sekce-hlava"><b>Nutriční souhrn</b><svg class="ns-i"><use href="#ns-i-nahoru"/></svg></p>
+                <table class="ns-tab ns-souhrn">
+                  <colgroup><col style="width:236px"><col style="width:150px"><col style="width:150px"><col style="width:150px"><col style="width:160px"><col></colgroup>
+                  <thead><tr><th>Nutriční složka</th><th>Příjem celkem</th><th>Denní plán</th><th>Plnění plánu</th><th>Deficit/přebytek</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td class="ns-ro">Energie v kcal</td><td class="ns-c"><b>1477</b></td><td class="ns-c">2000</td><td class="ns-c ns-pod-planem">74 %</td><td class="ns-c">-523</td><td></td></tr>
+                    <tr><td class="ns-ro">Bílkoviny (proteiny) [g]</td><td class="ns-c"><b>66</b></td><td class="ns-c">74</td><td class="ns-c">90 %</td><td class="ns-c">-8</td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== konec komponenty NIS ===== -->
+    </div>
+  </div>
+
+  <!-- 8n.1 telefon s aplikací pro pacienta (čistý rám bez loga výrobce), obal bez vstupu, ať se neukáže předčasně -->
+  <div class="nis-telefon-obal bez-vstupu">
+    <div class="nis-telefon" role="img" aria-label="Aplikace Dosyta pro pacienta: Dnes jste snědl 52 % masa a 79 % brambor. Chybí vám 8 g bílkovin. Zítra vám navrhujeme tvarohové palačinky, plus 20 g bílkovin.">
+      <div class="tel-displej">
+        <div class="tel-stav"><span>19:05</span><i class="tel-kamera" aria-hidden="true"></i><span class="tel-ikony" aria-hidden="true"><i class="tel-signal"></i><i class="tel-baterie"></i></span></div>
+        <div class="tel-hlava">
+          <svg class="tel-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13.5" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M16 7.5a8.5 8.5 0 1 0 8.5 8.5H16Z" fill="currentColor"/></svg>
+          <p><b>Dosyta</b><span>Jaroslav N. · pokoj 12</span></p>
+        </div>
+        <div class="tel-karta">
+          <p class="tel-nad">Oběd · vepřová pečeně</p>
+          <p class="tel-veta">Dnes jste snědl <span class="tel-rajce">52&nbsp;% masa</span> a&nbsp;<span class="tel-zelena">79&nbsp;% brambor</span>.</p>
+        </div>
+        <div class="tel-karta tel-karta-kruh">
+          <p class="tel-veta">Chybí vám <span class="tel-rajce">8&nbsp;g bílkovin</span>.</p>
+          <svg class="tel-kruh" viewBox="0 0 100 100" aria-hidden="true"><circle class="tel-kruh-draha" cx="50" cy="50" r="40" pathLength="100"/><circle class="tel-kruh-snezeno" cx="50" cy="50" r="40" pathLength="100" transform="rotate(-90 50 50)"/><text x="50" y="57">66 g</text></svg>
+        </div>
+        <div class="tel-karta tel-navrh">
+          <p class="tel-nad">Zítra vám navrhujeme</p>
+          <p class="tel-veta">Tvarohové palačinky</p>
+          <p class="tel-plus">+20&nbsp;g bílkovin</p>
+        </div>
+        <div class="tel-tab" aria-hidden="true">
+          <span class="tel-tab-aktivni"><i class="tel-i-dnes"></i>Dnes</span><span><i class="tel-i-tyden"></i>Týden</span><span><i class="tel-i-jidlo"></i>Jídelníček</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="sz-zdroj">NIS: simulace se smyšleným pacientem a ukázkovými daty aplikace Dosyta (Jaroslav N., lísteček 4127); vzhled podle veřejné dokumentace webového klienta nového NIS (karta pacienta, modul Sledování nutrice), bez loga a názvu výrobce · pole snědeno ¼–celá porce: nový NIS FNUSA, smlouva Tsm/2026/060, požadavek P.1146.</p>
+  <script type="application/json" class="poznamky-data">["2:34–2:45 · Ondra", "Výsledek jde rovnou do NISu. Lékař otevře kartu pacienta a ve sledování nutrice, kam sestra dnes kliká čtvrtinu nebo půlku, je změřené číslo z Dosyty,", "[mezerník] a pacient v aplikaci vidí, co nesnědl a co mu chybí."]</script>
+</section>
+
+<!-- 09 · Škálovatelnost (Ondra). Jeden plynulý oddálený záběr („powers of ten“): každý stisk oddálí o úroveň a předchozí obraz se zmenší
+     do bodu v novém (data-kroky="3"; kameru, vrstvy, vozíky a body skládá js/s09-skala.js, animace jen jako reakce na stisk):
+     9.0 obří „1 stanice = celá nemocnice“ přes velký obraz stanice (media/s09-stanice.jpg, 3D svět v teplém vzhledu) ·
+     9.1 oddálení: stanice se zmenší do centrální jídelny v řezu budovou (media/hero-rez.jpg, nejnižší bod z media/hero-rez.json),
+         ze všech ostatních pater k ní dojedou vozíky s podnosy (tenké linky), vlevo obří ~600 porcí denně, jedna stanice pro celou FNUSA,
+         pod ním mřížka 600 talířků (40 × 15), která se vlnou zaplní zeleně, zatímco číslo napočítá do 600 ·
+     9.2 další oddálení: budova se zmenší do bodu FNUSA Brno na mapě Česka a od Brna se vlnou rozsvítí nemocnice, domovy a školy ·
+     9.3 „Jeden standard, každá nemocnice.“: mapa se zmenší doleva, z bodu FNUSA vede linka do karty záznamu FHIR · NutritionIntake
+         (jedna zástrčka, čísla z ukázkových dat: lísteček 4127, oběd 69 %, 482 kcal, 25 g bílkovin) a z ní do tří obecných nemocničních
+         systémů (NIS A, B, C, každý jiného vzhledu, žádný výrobce); nemocnice na mapě jednou bliknou.
+     Fakt (ověřeno ve FNUSA): podnosy ze všech oddělení se vracejí do jedné centrální jídelny, proto stačí jedna stanice (při velkém provozu dvě vedle sebe).
+     Obrys Česka: Natural Earth 50m (volné dílo). Rozmístění bodů na mapě je ilustrační. -->
+<section class="slajd" id="s-skala" data-nazev="Škálovatelnost" data-kroky="3">
+  <!-- svět: tři vrstvy do sebe (mapa ⊃ řez budovou ⊃ stanice) a jedna kamera; polohy a přiblížení počítá JS -->
+  <div class="sk-svet bez-vstupu" aria-hidden="true">
+    <div class="sk-vrstva sk-v-mapa">
+      <svg class="sk-mapa" viewBox="0 0 1920 1080" width="1920" height="1080">
+        <defs><filter id="sk-stin-bod" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#1e1a16" flood-opacity="0.22"/></filter></defs>
+        <g class="sk-mapa-g"><path class="sk-cesko" d="M1767.8 532.2L1765.7 532.2L1760.9 534.3L1754.4 534.9L1748.0 534.9L1742.6 538.1L1737.7 544.0L1732.4 547.8L1729.7 551.5L1728.1 554.8L1710.8 565.0L1708.7 569.3L1706.5 575.2L1704.4 590.3L1701.7 594.0L1692.6 597.3L1689.9 598.9L1688.3 602.6L1677.0 613.4L1665.7 619.3L1653.8 621.5L1638.3 619.3L1629.1 617.2L1624.3 619.3L1618.4 627.4L1611.9 640.8L1609.2 651.0L1607.1 648.3L1603.3 637.6L1593.1 634.9L1588.8 633.3L1579.6 627.4L1574.8 625.2L1569.4 624.7L1563.5 628.4L1559.7 632.7L1547.4 632.7L1533.9 630.6L1514.0 616.6L1509.2 616.1L1503.8 617.2L1495.2 613.4L1478.5 604.2L1470.5 602.1L1465.6 603.2L1461.3 605.3L1458.1 605.9L1456.5 602.6L1450.0 598.9L1444.1 598.9L1442.0 601.0L1440.4 621.5L1438.2 628.4L1429.6 628.4L1419.9 641.9L1418.3 651.0L1407.0 649.4L1401.1 647.3L1396.8 648.9L1390.9 654.3L1376.4 653.7L1364.5 650.5L1359.2 638.7L1353.8 634.4L1344.7 629.0L1340.9 623.1L1333.9 615.0L1322.1 604.2L1312.9 604.2L1309.7 602.1L1304.3 590.8L1300.0 586.0L1295.2 584.3L1287.7 577.9L1278.0 565.0L1268.8 555.8L1260.2 555.8L1254.8 551.0L1248.9 544.6L1244.6 538.6L1238.2 523.6L1233.9 515.5L1230.1 510.1L1225.8 505.8L1224.2 502.1L1233.3 487.6L1235.0 484.3L1235.0 482.2L1230.1 474.1L1224.2 468.2L1215.1 462.8L1209.1 455.3L1206.5 445.1L1202.2 440.8L1198.9 433.2L1198.9 428.9L1200.0 427.9L1202.7 427.9L1206.5 430.6L1211.3 436.5L1215.1 444.5L1217.2 441.3L1221.5 432.7L1230.1 422.5L1237.6 417.1L1245.2 416.6L1251.1 415.0L1255.9 411.7L1264.5 413.3L1271.0 415.0L1273.1 413.9L1277.4 404.2L1291.4 402.1L1296.3 392.9L1298.4 393.5L1301.6 391.8L1304.3 388.6L1307.5 387.0L1309.7 389.2L1312.9 389.7L1315.6 387.5L1320.5 377.9L1322.6 376.2L1335.0 374.6L1351.6 368.7L1360.2 363.9L1368.3 361.2L1376.9 355.8L1391.4 351.0L1392.0 348.8L1385.5 344.0L1383.4 340.8L1381.8 337.5L1383.9 334.3L1387.1 333.2L1390.9 334.3L1402.7 336.5L1406.5 338.6L1407.6 344.0L1410.3 348.3L1412.9 348.8L1411.9 356.9L1415.6 359.6L1421.0 361.7L1424.8 361.7L1427.5 358.5L1428.5 356.3L1435.5 355.8L1443.1 352.6L1443.6 347.2L1443.1 337.5L1444.1 335.9L1454.9 338.6L1466.2 342.9L1467.8 353.1L1474.2 362.3L1478.0 364.4L1483.9 364.4L1499.0 370.3L1506.0 371.9L1513.5 375.7L1520.0 380.0L1524.8 380.5L1526.9 385.4L1529.6 388.6L1534.5 385.9L1552.8 382.7L1559.2 387.5L1564.0 393.5L1560.8 401.0L1559.2 403.1L1552.8 405.3L1546.3 412.8L1548.5 417.1L1553.3 419.8L1557.1 420.3L1558.1 423.6L1570.0 435.9L1579.1 452.6L1582.9 454.8L1586.1 455.3L1589.9 453.1L1594.7 447.8L1600.1 444.0L1612.4 437.5L1612.4 434.3L1606.0 423.6L1602.2 414.4L1602.8 412.8L1611.4 413.9L1625.9 419.3L1647.9 434.9L1652.2 434.9L1660.3 433.8L1668.4 431.1L1672.7 428.4L1673.7 429.5L1675.4 438.1L1673.2 442.9L1662.5 447.8L1663.5 449.9L1666.2 453.1L1670.5 455.3L1675.9 461.2L1680.2 467.7L1683.4 470.3L1687.2 472.0L1696.3 468.2L1699.0 465.5L1699.6 463.4L1701.7 463.9L1704.9 467.1L1706.0 469.3L1714.6 473.0L1723.2 479.5L1727.0 477.3L1741.0 481.1L1745.3 483.8L1746.3 489.2L1745.3 491.9L1748.0 499.9L1765.7 518.7Z"/></g>
+        <g class="sk-body" filter="url(#sk-stin-bod)"></g>
+        <g class="sk-pingy"></g>
+      </svg>
+      <p class="sk-fnusa">FNUSA Brno</p>
+      <ul class="sk-typy" data-krok="2" aria-label="Kde všude">
+        <li><svg class="sk-vzor" viewBox="-18 -18 36 36" aria-hidden="true"><circle r="11" class="sk-b-velky"/></svg>Nemocnice</li>
+        <li><svg class="sk-vzor" viewBox="-18 -18 36 36" aria-hidden="true"><circle r="8" class="sk-b-stredni"/></svg>Domovy</li>
+        <li><svg class="sk-vzor" viewBox="-18 -18 36 36" aria-hidden="true"><circle r="5" class="sk-b-maly"/></svg>Školy</li>
+      </ul>
+    </div>
+    <div class="sk-vrstva sk-v-rez">
+      <img class="sk-rez" src="media/hero-rez.jpg" alt="" width="1920" height="1080" decoding="async">
+      <div class="sk-jidelna-barva"></div>
+      <svg class="sk-voziky" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+      <p class="sk-jidelna-popis">centrální jídelna</p>
+    </div>
+    <div class="sk-vrstva sk-v-stanice">
+      <img class="sk-stanice" src="media/s09-stanice.jpg" alt="" width="1920" height="1080" decoding="async">
+    </div>
+  </div>
+  <div class="sk-zavoj bez-vstupu" aria-hidden="true"></div>
+  <div class="sk-zavoj2 bez-vstupu" aria-hidden="true"></div>
+
+  <p class="sz-nad">Škálovatelnost</p>
+  <h1 class="sz-nadpis sk-nadpis">1 stanice<br>= celá nemocnice</h1>
+
+  <h2 class="sz-nadpis sk-nadpis3" data-krok="3">Jeden standard, každá nemocnice.</h2>
+  <p class="sz-pod sk-pod3" data-krok="3">Výstup ve FHIR, bez programování na&nbsp;míru.</p>
+
+  <!-- 9.1 obří počet a mřížka 600 talířků (kreslí js/s09-skala.js) -->
+  <div class="sk-cislo" data-krok="1">
+    <p class="sk-pocet" aria-label="Asi 600"><small>~</small><span class="sk-pocet-n">600</span></p>
+    <p class="sk-popis">porcí denně<span>jedna stanice pro&nbsp;celou FNUSA</span></p>
+  </div>
+  <svg class="sk-mrizka" data-krok="1" viewBox="0 0 560 210" width="560" height="210" aria-hidden="true"></svg>
+
+  <!-- 9.3 FHIR: jeden záznam (zástrčka) → tři různé nemocniční systémy; linky kreslí JS podle poloh krabiček -->
+  <div class="sk-fhir bez-vstupu" role="img" aria-label="Záznam FHIR NutritionIntake z Dosyty jde do tří různých nemocničních systémů">
+    <svg class="sk-fhir-cary" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true"></svg>
+    <div class="sk-zaznam">
+      <p class="sk-zaznam-hlava">FHIR · NutritionIntake</p>
+      <p><i>pacient</i>lísteček 4127</p>
+      <p><i>jídlo</i>oběd · pečeně</p>
+      <p><i>snědeno</i>69 %</p>
+      <p><i>energie</i>482 kcal · 25 g bílk.</p>
+      <b class="sk-port sk-port-l"></b><b class="sk-port sk-port-p"></b>
+    </div>
+    <div class="sk-okno sk-okno-a">
+      <p class="sk-okno-lista">NIS A</p>
+      <div class="sk-okno-telo"><i></i><i></i><p class="sk-prijato"><span>výživa</span>69 %</p><i></i></div>
+    </div>
+    <div class="sk-okno sk-okno-b">
+      <div class="sk-okno-bok"><i></i><i></i><i></i><i></i></div>
+      <div class="sk-okno-telo"><p class="sk-okno-nazev">NIS B</p><div class="sk-sloupky"><i></i><i></i><i></i><i></i><i class="sk-sloupek-novy"></i></div><p class="sk-prijato"><span>snědeno</span>69 %</p></div>
+    </div>
+    <div class="sk-okno sk-okno-c">
+      <p class="sk-okno-lista"><span class="sk-zal sk-zal-akt">NIS C</span><span class="sk-zal"></span><span class="sk-zal"></span></p>
+      <div class="sk-okno-telo sk-tabulka"><i></i><i></i><p class="sk-prijato"><span>příjem</span>69 %</p><i></i></div>
+    </div>
+  </div>
+
+  <p class="sz-zdroj">~600 porcí pro pacienty denně: rozhovor s vedoucí stravovacího provozu, fnusa.cz, 30. 7. 2025 · jedna centrální jídelna pro celou FNUSA: ověřeno ve FNUSA · rozmístění bodů na mapě je ilustrační · záznam FHIR a systémy NIS A–C: ukázka</p>
+  <script type="application/json" class="poznamky-data">["2:43–2:55 · Ondra", "A škáluje se to snadno.", "[mezerník] Jedna stanice obslouží celou nemocnici,", "[mezerník] stejný princip už nasazujeme ve školních jídelnách", "[mezerník] a výstup ve standardu FHIR přečte každá nemocnice."]</script>
+</section>
+
+<!-- 10 · Konec: kruh talíře se stane logem (Ondra). Pod slajdem časosběr z Blenderu media/konec-teply.mp4 (styl Teplé odpoledne, pohled pacienta z lůžka:
+     návrh Dosyty, tvarohové palačinky, pacient je sní do posledního sousta, slunce zezlátne; když video chybí, ukáže se konec-teply.jpg).
+     Motiv celé prezentace je kruh talíře: na archu sestry kolečka vybarvená od oka (slajd 2), u nás změřený talíř. Vše na stisk (data-kroky="3"):
+     10.0 video, malé „až 1,5× delší pobyt“ a štítek návrhu Dosyty · 10.1 obří „Snědl půlku? Teď to víme.“ ·
+     10.2 hlavní moment: obraz se přiblíží do talíře a prolne do porcelánu, okraj talíře se narovná v tištěné kolečko z archu sestry,
+     to se dokola vybarví bylinkovou zelenou (snědl všechno a víme to přesně) a zmenší se do „o“ ve slově Dosyta; pod logem pilot v jednom řádku ·
+     10.3 tým a „Děkujeme.“ Choreografii 10.2 řídí js/s10-konec.js, konečné stavy jsou v css/s10-konec.css (třída .ko-logo-hotovo). -->
+<section class="slajd" id="s-konec" data-nazev="Konec" data-kroky="3">
+  <!-- záběr: video nad záložním posledním snímkem; při 10.2 se celé přiblíží do talíře -->
+  <div class="ko-scena bez-vstupu" aria-hidden="true">
+    <img class="ko-zaloha" src="media/konec-teply.jpg" alt="" width="1920" height="1080">
+    <video class="svet-video" muted playsinline preload="auto" src="media/konec-teply.mp4"></video>
+  </div>
+  <div class="svet-zavoj bez-posunu" data-krok="1" aria-hidden="true"></div>
+
+  <!-- 10.0 a 10.1: nad videem, při 10.2 zmizí -->
+  <p class="ko-navrh bez-posunu" data-jen-krok="0,1"><span>Návrh Dosyty</span> tvarohové palačinky · +20 g bílkovin</p>
+  <p class="ko-fakt bez-posunu" data-jen-krok="0,1">až <b>1,5×</b> delší pobyt</p>
+  <h1 class="sz-nadpis ko-nadpis bez-posunu" data-jen-krok="1">Snědl půlku?<br><span class="snedeno">Teď to víme.</span></h1>
+  <p class="ko-pod bez-posunu" data-jen-krok="1">A dáme mu, co sní.</p>
+
+  <!-- 10.2: porcelán, logo s prázdným místem pro „o“ (tam doletí zelené kolečko), pilot -->
+  <div class="ko-porcelan bez-vstupu" aria-hidden="true"></div>
+  <p class="ko-logo bez-vstupu" role="img" aria-label="Dosyta"><span class="ko-pismena">D</span><span class="ko-o-misto"></span><span class="ko-pismena">syta</span></p>
+  <div class="ko-kruh bez-vstupu" aria-hidden="true"></div>
+  <p class="ko-pilot bez-vstupu"><b>Pilot:</b> 1 oddělení II. interní · 4 týdny · každý den proti váze</p>
+
+  <!-- 10.3 -->
+  <p class="ko-tym" data-krok="3"><b>Tým Dosyta</b> · Ondřej Novotný, Jan Chrastecký, Daniel Piech · <b>Gymnázium Olomouc-Hejčín</b></p>
+  <p class="ko-dekujeme" data-krok="3">Děkujeme.</p>
+
+  <p class="sz-zdroj">až 1,5× delší pobyt: přehled literatury v úvodu Favaretto et al., Nutrients 2026.</p>
+  <script type="application/json" class="poznamky-data">["2:46–3:00 · Ondra", "(běží časosběr: návrh Dosyty, tvarohové palačinky, pacient je sní celé) Podvyživení pacienti leží v nemocnici až o polovinu déle.", "[mezerník] Snědl půlku? Teď to víme. A dáme mu, co sní.", "[mezerník] (talíř se stane logem Dosyta) Chceme to vyzkoušet na jednom oddělení druhé interní kliniky, čtyři týdny proti váze.", "[mezerník] Děkujeme."]</script>
+</section>
+
+<!-- 90 · záložní slajd Stanice v jídelně (Ondra). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní. -->
+<section class="slajd zal" id="s-z-stanice" data-nazev="Záloha: stanice" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Stanice v jídelně</p>
+  <h1 class="sz-nadpis">Podnos projede tam, kde se dnes vysypává.</h1>
+  <div class="zal-mriz" style="grid-template-columns: repeat(4, 1fr)">
+    <div class="zal-karta"><h3>1 · Odkrytí pod kamerou</h3><p>Kamera přečte identifikátor z lístečku, který na podnosu je už dnes, a nasnímá zbytky.</p></div>
+    <div class="zal-karta"><h3>2 · Kbelík na váze</h3><p>Zbytky se vysypou do kbelíku. Přírůstek váhy patří poslednímu naskenovanému podnosu.</p></div>
+    <div class="zal-karta"><h3>3 · Zelená kontrolka</h3><p>Až se váha ustálí, svítí zelená a jde další podnos. Výměnu kbelíku váha pozná sama.</p></div>
+    <div class="zal-karta"><h3>4 · Pojistky</h3><p>„Naskenuj podnos“, „zkontroluj koš“. Co se nevyřeší, je nejisté, u pacienta se ukáže jako neznámé, ne nula.</p></div>
+  </div>
+  <p class="sz-zdroj">Postup podle provozu jídelny FNUSA (ověřeno na oddělení 28. 11. 2026). Ubrousky a víčka mimo kbelík, polévka do kbelíku. 3D kamera je návrh.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Stanice jede v pořadí: odkrytí a fotka, vysypání, ustálená váha, zelená, další podnos. Přírůstek bez skenu jde do fronty nepřiřazeno, sken bez váhy a váha bez skenu se dají spárovat jedním klepnutím.", "Kdyby pořadí v praxi drhlo: vážit celý podnos před vysypáním a odečíst nádobí, jednodušší, ale méně přesné."]</script>
+</section>
+
+<!-- 91 · záložní slajd Váha a fotka (Ondra). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní. -->
+<section class="slajd zal" id="s-z-vaha" data-nazev="Záloha: váha a fotka" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Váha a fotka</p>
+  <h1 class="sz-nadpis">Váha řekne kolik, 3D snímek čeho.</h1>
+  <div class="zal-dva">
+    <div class="zal-cisla">
+      <p class="sz-cislo">108<small>g</small></p><p class="sz-popis">zbytky na váze</p>
+      <p class="zal-rozpad"><span class="teple">maso 72 g</span> · <span class="teple">brambory 36 g</span></p>
+    </div>
+    <ol class="zal-kroky">
+      <li>Z receptury a snímku při výdeji víme, co se naložilo.</li>
+      <li>Snímek po jídle: jaký díl každé složky zbyl, z toho čekané gramy, třeba 60 g masa a 30 g brambor, celkem 90 g.</li>
+      <li>Váha ukáže 108 g, čekané gramy se přepočítají stejným poměrem: 72 g a 36 g.</li>
+      <li>Dělí se podle objemu a hmotnosti, ne podle plochy na fotce. Čtvrtina talíře masa váží jinak než čtvrtina brambor.</li>
+      <li>Snědeno = naloženo − zbylo, energie a bílkoviny z receptury.</li>
+    </ol>
+  </div>
+  <p class="sz-zdroj">Příklad pro ilustraci. Rozdělení na složky ověří vážení každé složky zvlášť v pilotu.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Bez váhy se fotka plete v gramech, s váhou jsou celkové gramy přesné a fotka jen rozděluje. Když se fotka a váha hodně rozcházejí, podnos jde ke kontrole (ubrousek v koši, schované jídlo)."]</script>
+</section>
+
+<!-- 92 · záložní slajd Kolik se naložilo (Ondra). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní. -->
+<section class="slajd zal" id="s-z-nalozeno" data-nazev="Záloha: kolik se naložilo" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Kolik se naložilo</p>
+  <h1 class="sz-nadpis">Porce se liší od jídelníčku.</h1>
+  <div class="zal-dva">
+    <div class="zal-cisla">
+      <p class="sz-cislo chladne">500<small>g</small></p><p class="sz-popis">porce podle jídelníčku (frikasé + špecle)</p>
+      <p class="sz-cislo zal-mezera">338<small>g</small></p><p class="sz-popis">skutečně naloženo v kuchyni, změřeno 28. 11.</p>
+    </div>
+    <ol class="zal-kroky">
+      <li><b>Bez práce navíc:</b> kuchyně denně zváží pár vzorových porcí od každého jídla, průměr nahradí jídelníček.</li>
+      <li>3D snímek z tabletového pásu doladí odchylku konkrétní porce proti dnešním vzorům.</li>
+      <li><b>Přesnější varianta pro pilot:</b> zvážit celý podnos při výdeji i při vracení. Rozdíl je přesně to, co pacient snědl.</li>
+    </ol>
+  </div>
+  <p class="sz-zdroj">Náš test 28. 11. 2026 (podklady/test-api): dva talíře z kuchyně FNUSA vážily 382 g a 338 g jídla proti 500 g v jídelníčku.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Snědeno = naloženo − zbylo. Zbytky váží váha v jídelně, naložené se dnes bere z jídelníčku, a ten se v našem testu lišil až o třetinu. Proto denní vzorové porce, nebo vážení podnosu dvakrát."]</script>
+</section>
+
+<!-- 92a · záložní slajd Měření 28. 11. (Ondra; do 29. 11. soubor 95-z-test). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní.
+     Všech 12 nádob z testu přes Claude API v kuchyni FNUSA. Tabulku mezi značkami MĚŘENÍ:START a MĚŘENÍ:KONEC generuje skript
+     z podklady/test-api/sada.json a vysledky.json (nic se neopisuje ručně): pravda = displej váhy − prázdná nádoba (pravda_g),
+     jen fotka = varianta A celkem_g, chyba = A − pravda, s váhou = varianta B celkem_g. Souhrn vlevo skript ověřuje (61 g, 26 %, 1 z 12, 12 z 12). -->
+<section class="slajd zal" id="s-z-test" data-nazev="Záloha: měření 28. 11." data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Měření 28. 11. · 12 nádob z kuchyně FNUSA</p>
+  <h1 class="sz-nadpis">Samotná fotka se plete, váha ne.</h1>
+  <div class="zal-mereni">
+    <div class="zal-cisla">
+      <p class="sz-cislo chladne">61<small>g</small></p><p class="sz-popis">průměrná chyba jen z fotky<br>(26 % součtu všech gramů)</p>
+      <p class="zal-rozpad"><span class="chladne">do ±10 %: jen 1 z 12</span></p>
+      <p class="zal-rozpad"><span class="teple">s váhou: 12 z 12 celkových gramů</span></p>
+      <div class="zal-misto" data-misto="mereni-po-slozkach">
+        <!-- MĚŘENÍ PO SLOŽKÁCH: doplní Ondra -->
+        <!-- Místo asi 440 × 250 px (nejvýš 270 px vysoké, víc se ořízne) pro druhé měření (rozdělení zbytků na složky proti vážení každé složky zvlášť).
+             Hotový vzhled: <table class="zal-mini"><tr><th>složka</th><th>váha</th><th>odhad</th></tr><tr><td>…</td><td>…</td><td>…</td></tr></table>
+             nebo řádky <p class="zal-rozpad">…</p>. Čísla jen ze skutečného měření týmu. Prázdné místo je na slajdu neviditelné. -->
+      </div>
+    </div>
+    <table class="zal-tab zal-cislice zal-tab-mereni">
+      <thead><tr><th>Nádoba · čas fotky</th><th>pravda<br>z váhy</th><th>jen<br>fotka</th><th>chyba<br>fotky</th><th>fotka<br>s váhou</th></tr></thead>
+      <tbody>
+<!-- MĚŘENÍ:START (generuje skript ze sada.json a vysledky.json, ručně neupravovat) -->
+        <tr><td><span class="zal-cas">10:33</span> polévka plná, miska</td><td>196</td><td>120</td><td class="zal-chyba">−76</td><td>196</td></tr>
+        <tr><td><span class="zal-cas">10:33</span> miska po polévce</td><td>2</td><td>5</td><td class="zal-chyba">+3</td><td>2</td></tr>
+        <tr class="je-do10"><td><span class="zal-cas">10:33</span> frikasé se špeclemi</td><td>494</td><td>485</td><td class="zal-chyba">−9</td><td>494</td></tr>
+        <tr><td><span class="zal-cas">10:37</span> špecle</td><td>292</td><td>100</td><td class="zal-chyba">−192</td><td>292</td></tr>
+        <tr><td><span class="zal-cas">10:43</span> rizoto se sýrem</td><td>386</td><td>430</td><td class="zal-chyba">+44</td><td>386</td></tr>
+        <tr><td><span class="zal-cas">10:44</span> rizoto rozjedené</td><td>230</td><td>190</td><td class="zal-chyba">−40</td><td>230</td></tr>
+        <tr><td><span class="zal-cas">10:46</span> rizoto skoro snědené</td><td>18</td><td>10</td><td class="zal-chyba">−8</td><td>18</td></tr>
+        <tr><td><span class="zal-cas">10:47</span> polévka</td><td>200</td><td>140</td><td class="zal-chyba">−60</td><td>200</td></tr>
+        <tr><td><span class="zal-cas">10:49</span> rizoto</td><td>266</td><td>205</td><td class="zal-chyba">−61</td><td>266</td></tr>
+        <tr><td><span class="zal-cas">10:50</span> talíř po rizotu</td><td>6</td><td>9</td><td class="zal-chyba">+3</td><td>6</td></tr>
+        <tr><td><span class="zal-cas">11:29</span> frikasé se špeclemi, kuchyně</td><td>382</td><td>475</td><td class="zal-chyba">+93</td><td>382</td></tr>
+        <tr><td><span class="zal-cas">11:30</span> frikasé se špeclemi, kuchyně</td><td>338</td><td>480</td><td class="zal-chyba">+142</td><td>338</td></tr>
+<!-- MĚŘENÍ:KONEC -->
+      </tbody>
+    </table>
+  </div>
+  <p class="sz-zdroj">Gramy jídla bez nádoby. Pravda = displej váhy − prázdná nádoba. claude-opus-5-5, jen fotka a fotka s displejem váhy. Data: podklady/test-api.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Dvanáct nádob z kuchyně FNUSA, 28. 11. Každou jsme zvážili, vyfotili a poslali do Claude API dvakrát: jen fotku, a fotku s displejem váhy. Vše v gramech jídla bez nádoby.", "Jen z fotky: průměrná chyba 61 gramů na nádobu, 26 procent součtu. Do deseti procent trefil jen jednu nádobu z dvanácti. Interval: bootstrap 31 až 95 g, Wilson 1 až 35 procent, vzorek je malý.", "Nejzajímavější řádky: kuchyně naložila 338 g a fotka řekla 480 g, protože se drží porce z jídelníčku. U špeclí naopak 292 g proti odhadu 100 g.", "S váhou 12 z 12: model přečetl displej. V aplikaci gramy dává váha jako číslo a fúzi počítá kód, ne model.", "Co tenhle test neověřuje: rozdělení na složky. To je druhé měření po složkách (místo vlevo dole), a hlavně pilot.", "Kdyby se ptali, proč ne víc nádob: jeden den, jedna kuchyně, za víkend. Netvrdíme víc, než ukazuje."]</script>
+</section>
+
+<!-- 92b · záložní slajd Tok dat: stanice → server Dosyta → InterSystems IRIS for Health (FHIR) → NIS (Ondra). Jen na otázky (klávesa Z).
+     Endpointy a identifikátory přesně podle kódu: aplikace/server.py (POST /api/analyza, POST /api/fhir/zapis, GET /api/fhir/pacient/<kód>),
+     integrace/dosyta_fhir.py (zapis_jidla: najdi_nebo_vytvor_pacienta, aktivni_pobyt, uloz_podle_identifikatoru = GET podle identifier, pak PUT
+     nebo POST; zaznamy_pacienta = GET Observation?subject=…&code=urn:dosyta:kod|snedeno-porce). Čísla ukázkového oběda 4127 z nahraj-pacienty.py.
+     Časy zápisu a obnovy z integrace/README.md (ověřeno 29. 11. 2026 na IRIS for Health Community 2026.1). Pilot: podklady/PRIPRAVA-PROSECKY.md. -->
+<section class="slajd zal" id="s-z-tok" data-nazev="Záloha: tok dat do IRIS a NIS" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Tok dat · InterSystems IRIS a NIS</p>
+  <h1 class="sz-nadpis">Ze stanice rovnou do karty pacienta.</h1>
+
+  <ol class="zal-tok" aria-label="Tok záznamu: stanice, server Dosyta, IRIS for Health, NIS">
+    <li><span class="zal-tok-c">1</span><h3>Stanice v jídelně</h3><p>fotka talíře, váha zbytků 108&nbsp;g, kód z&nbsp;lístečku 4127</p></li>
+    <li><span class="zal-tok-c">2</span><h3>Server Dosyta</h3><p>fúze fotky a váhy, kontrola záznamu. Ven jen výřez talíře.</p></li>
+    <li class="je-iris"><span class="zal-tok-c">3</span><h3>IRIS for Health</h3><p>FHIR server: R4 Observation a R5 NutritionIntake</p></li>
+    <li class="je-nis"><span class="zal-tok-c">4</span><h3>NIS · karta pacienta</h3><p>pole P.1146: ¾ porce, vedle 69&nbsp;%, 482&nbsp;kcal, 24,8&nbsp;g bílkovin</p></li>
+  </ol>
+
+  <pre class="zal-kod zal-kod-tok" aria-label="Požadavky HTTP v pořadí"><span class="c">1 → 2</span>  <span class="m">POST</span> /api/analyza        <span class="c">fotka, složky z jídelníčku, gramy z váhy</span>
+<span class="c">1 → 2</span>  <span class="m">POST</span> /api/fhir/zapis     <span class="c">kód z lístečku a čísla, bez fotky</span>
+<span class="c">2 → 3</span>  <span class="m">GET </span> /fhir/r4/Patient?identifier=<span class="s">urn:dosyta:listecek|4127</span>
+<span class="c">2 → 3</span>  <span class="m">GET </span> /fhir/r4/Encounter?subject=Patient/&lt;id&gt;&amp;status=<span class="s">in-progress</span>
+<span class="c">2 → 3</span>  <span class="m">GET </span> /fhir/r4/Observation?identifier=<span class="s">urn:dosyta:zaznam|4127-2026-11-29-obed</span>
+<span class="c">2 → 3</span>  <span class="m">PUT </span> /fhir/r4/Observation/&lt;id&gt;   <span class="c">už existuje: nová verze · jinak POST</span>
+<span class="c">2 → 3</span>  <span class="m">PUT </span> /fhir/r5/NutritionIntake/&lt;id&gt;   <span class="c">totéž jídlo, stejný identifier</span>
+<span class="c">4 ← 3</span>  <span class="m">GET </span> /fhir/r4/Observation?subject=Patient/&lt;id&gt;&amp;code=<span class="s">urn:dosyta:kod|snedeno-porce</span></pre>
+
+  <p class="zal-pilot"><b>V pilotu:</b> stanice → integrační platforma FNUSA (InterSystems HealthShare a IRIS for Health) → nový NIS. Sběrnice umí FHIR STU3 a R4, proto R4 Observation.</p>
+  <p class="sz-zdroj">Kód: aplikace/server.py, integrace/dosyta_fhir.py. IRIS for Health 2026.1, ověřeno 29. 11.: zápis 0,2–0,6 s, NIS do 5 s. Platforma FNUSA: Tsm/2025/650/Lt.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Stanice pošle na server Dosyty fotku, složky z jídelníčku a gramy z váhy. Server spočítá výsledek po složkách. Do Claude API jde jen výřez talíře, nic o pacientovi.", "Po uložení server zapíše záznam do FHIR serveru InterSystems IRIS for Health: najde pacienta podle kódu z lístečku, jeho probíhající hospitalizaci a podle identifikátoru záznamu (pacient, den, chod) buď záznam vytvoří, nebo přepíše jako novou verzi. Oprava tedy není duplikát, historie zůstává.", "Totéž jídlo jde jako R4 Observation (to čte NIS a sběrnice FNUSA) a jako R5 NutritionIntake (cílový zdroj pro příjem stravy).", "NIS čte obyčejným FHIR vyhledáváním: Observation podle pacienta a kódu snedeno-porce. Prohlížeč s IRIS nemluví přímo, heslo zůstává na serveru.", "Otázka: kudy v nemocnici? FNUSA má integrační platformu na InterSystems HealthShare a IRIS for Health a nový NIS se napojuje přes ni. Napojení se nepíše na míru, mění se jen adresa endpointu (DOSYTA_FHIR_URL).", "Otázka: co když IRIS neběží? Záznam počká a zapíše se, až bude spojení. V provozu patří fronta na server, zatím ji drží prohlížeč.", "Zabezpečení v ukázce: Basic auth s výchozím heslem, jen localhost. V nemocnici přes sběrnici s jejím zabezpečením (OAuth 2.0, TLS)."]</script>
+</section>
+
+<!-- 92c · záložní slajd Formát FHIR: R5 NutritionIntake (Ondra). Jen na otázky (klávesa Z).
+     Výpis mezi značkami FHIR-R5:START a FHIR-R5:KONEC generuje skript voláním integrace/dosyta_fhir.py (nutrition_intake) na ukázkový oběd
+     z integrace/nahraj-pacienty.py (ukazkovy_obed: 4127, 29. 11., váha 108 g → maso 72 g, brambory 36 g zbytků). Zkrácený: bez coding u jednotek
+     a bez display, další složky shrnuté na řádku „…“. Prvky R5 ověřené proti hl7.org/fhir/R5/nutritionintake.html (Trial Use). -->
+<section class="slajd zal" id="s-z-fhir-r5" data-nazev="Záloha: FHIR R5 NutritionIntake" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Formát FHIR · R5 NutritionIntake · oběd pacienta 4127</p>
+  <h1 class="sz-nadpis">Co přesně zapisujeme: příjem stravy.</h1>
+
+  <pre class="zal-kod zal-kod-fhir" aria-label="Zkrácený záznam FHIR R5 NutritionIntake">
+<!-- FHIR-R5:START (generuje skript z integrace/dosyta_fhir.py, ručně neupravovat) -->{ <span class="k">&quot;resourceType&quot;</span>: <span class="s">&quot;NutritionIntake&quot;</span>,
+  <span class="k">&quot;identifier&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:zaznam&quot;</span>,
+                  <span class="k">&quot;value&quot;</span>: <span class="s">&quot;4127-2026-11-29-obed&quot;</span> }],
+  <span class="k">&quot;status&quot;</span>: <span class="s">&quot;completed&quot;</span>,  <span class="k">&quot;code&quot;</span>: { <span class="k">&quot;text&quot;</span>: <span class="s">&quot;Oběd&quot;</span> },
+  <span class="k">&quot;subject&quot;</span>: { <span class="k">&quot;reference&quot;</span>: <span class="s">&quot;Patient/&lt;id&gt;&quot;</span> },
+  <span class="k">&quot;occurrenceDateTime&quot;</span>: <span class="s">&quot;2026-11-29T11:45:00+01:00&quot;</span>,
+  <span class="k">&quot;consumedItem&quot;</span>: [
+    { <span class="k">&quot;type&quot;</span>: { <span class="k">&quot;text&quot;</span>: <span class="s">&quot;jídlo&quot;</span> },
+      <span class="k">&quot;nutritionProduct&quot;</span>: { <span class="k">&quot;concept&quot;</span>: { <span class="k">&quot;text&quot;</span>: <span class="s">&quot;Vepřová pečeně&quot;</span>,
+        <span class="k">&quot;coding&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:slozka&quot;</span>, <span class="k">&quot;code&quot;</span>: <span class="s">&quot;maso&quot;</span> }] } },
+      <span class="k">&quot;amount&quot;</span>: { <span class="k">&quot;value&quot;</span>: <span class="n">78</span>, <span class="k">&quot;unit&quot;</span>: <span class="s">&quot;g&quot;</span> } },
+    <span class="c">… Polévka 200 g · Brambory 134 g · Dušená kapusta 150 g</span>
+  ],
+  <span class="k">&quot;ingredientLabel&quot;</span>: [
+    { <span class="k">&quot;nutrient&quot;</span>: { <span class="k">&quot;concept&quot;</span>: { <span class="k">&quot;text&quot;</span>: <span class="s">&quot;Energie&quot;</span> } },
+      <span class="k">&quot;amount&quot;</span>: { <span class="k">&quot;value&quot;</span>: <span class="n">482</span>, <span class="k">&quot;unit&quot;</span>: <span class="s">&quot;kcal&quot;</span> } },
+    { <span class="k">&quot;nutrient&quot;</span>: { <span class="k">&quot;concept&quot;</span>: { <span class="k">&quot;text&quot;</span>: <span class="s">&quot;Bílkoviny&quot;</span> } },
+      <span class="k">&quot;amount&quot;</span>: { <span class="k">&quot;value&quot;</span>: <span class="n">24.8</span>, <span class="k">&quot;unit&quot;</span>: <span class="s">&quot;g&quot;</span> } } ],
+  <span class="k">&quot;note&quot;</span>: [{ <span class="k">&quot;text&quot;</span>: <span class="s">&quot;… Zbytky z váhy 108 g, složení z fotky.&quot;</span> }],
+  <span class="k">&quot;meta&quot;</span>: { <span class="k">&quot;tag&quot;</span>: [{ <span class="k">&quot;code&quot;</span>: <span class="s">&quot;dosyta&quot;</span> }, { <span class="k">&quot;code&quot;</span>: <span class="s">&quot;ukazkova-data&quot;</span> }] } }<!-- FHIR-R5:KONEC -->
+</pre>
+
+  <div class="zal-bok">
+  <dl class="zal-legenda">
+    <dt>consumedItem</dt><dd>co snědl po složkách: složka z jídelníčku, snědené gramy, jídlo nebo tekutina</dd>
+    <dt>ingredientLabel</dt><dd><b>„nutrition values“:</b> součty snědených živin, energie a bílkoviny</dd>
+    <dt>notConsumed</dt><dd>jen příznak ano/ne u složky, kterou nesnědl vůbec. Gramy zbytků nese R4 Observation.</dd>
+    <dt>identifier</dt><dd>pacient, den a chod. Oprava = nová verze téhož záznamu.</dd>
+    <dt>note · meta.tag</dt><dd>původ čísla větou · štítky <span class="zal-nz">„dosyta“</span> a <span class="zal-nz">„ukazkova-data“</span></dd>
+  </dl>
+  </div>
+  <p class="sz-zdroj">HL7 FHIR R5 (5.0.0), NutritionIntake, Trial Use. Celý záznam: integrace/dosyta_fhir.py, funkce nutrition_intake(). Zkráceno: bez kódů jednotek UCUM.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Za každý podnos jeden záznam NutritionIntake. To je zdroj FHIR přímo pro příjem stravy, existuje od verze R5.", "consumedItem: po složkách, co snědl a kolik gramů. Tady vepřová pečeně 78 g ze 150, brambory 134 ze 170, polévku a kapustu celé.", "Nutriční hodnoty nejsou samostatný zdroj. Jsou to ingredientLabel: součty snědených živin, 482 kcal a 24,8 g bílkovin. V R4 Observation jsou stejná čísla jako komponenty energie a bílkoviny, snědeno i v porci.", "notConsumed je jen příznak, že složku nesnědl vůbec. Gramy zbytků (108 g z váhy) jsou v R4 Observation a ve větě v note.", "Kódy jsou zatím lokální, urn:dosyta. Pro provoz se s nemocnicí dohodne LOINC nebo SNOMED CT a profil.", "Kdyby padlo totalIntake: to je název z rozpracované další verze FHIR. V R5, kterou IRIS umí a kterou používáme, je to ingredientLabel."]</script>
+</section>
+
+<!-- 92d · záložní slajd Formát FHIR: R4 Observation, které čte NIS, a proč R4 i R5 (Ondra). Jen na otázky (klávesa Z).
+     Výpis mezi značkami FHIR-R4:START a FHIR-R4:KONEC generuje skript voláním integrace/dosyta_fhir.py (observation_jidla) na stejný ukázkový
+     oběd 4127 jako 92c. Zkrácený: jedna celá komponenta p1146 a jedna celá složka, ostatní komponenty shrnuté na řádcích „…“.
+     Proč R4 i R5: podklady/PRIPRAVA-PROSECKY.md (sběrnice FNUSA nativně FHIR STU3 a R4, smlouva Tsm/2025/650/Lt), integrace/README.md. -->
+<section class="slajd zal" id="s-z-fhir-r4" data-nazev="Záloha: FHIR R4 Observation" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Formát FHIR · R4 Observation · totéž jídlo pro NIS</p>
+  <h1 class="sz-nadpis">Totéž jídlo, jak ho čte NIS.</h1>
+
+  <pre class="zal-kod zal-kod-fhir" aria-label="Zkrácený záznam FHIR R4 Observation">
+<!-- FHIR-R4:START (generuje skript z integrace/dosyta_fhir.py, ručně neupravovat) -->{ <span class="k">&quot;resourceType&quot;</span>: <span class="s">&quot;Observation&quot;</span>,
+  <span class="k">&quot;identifier&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:zaznam&quot;</span>,
+                  <span class="k">&quot;value&quot;</span>: <span class="s">&quot;4127-2026-11-29-obed&quot;</span> }],
+  <span class="k">&quot;status&quot;</span>: <span class="s">&quot;final&quot;</span>,  <span class="k">&quot;category&quot;</span>: [{ <span class="k">&quot;text&quot;</span>: <span class="s">&quot;Výživa · příjem stravy&quot;</span> }],
+  <span class="k">&quot;code&quot;</span>: { <span class="k">&quot;coding&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:kod&quot;</span>,
+                         <span class="k">&quot;code&quot;</span>: <span class="s">&quot;snedeno-porce&quot;</span> }] },
+  <span class="k">&quot;subject&quot;</span>: { <span class="k">&quot;reference&quot;</span>: <span class="s">&quot;Patient/&lt;id&gt;&quot;</span> },
+  <span class="k">&quot;effectiveDateTime&quot;</span>: <span class="s">&quot;2026-11-29T11:45:00+01:00&quot;</span>,
+  <span class="k">&quot;valueQuantity&quot;</span>: { <span class="k">&quot;value&quot;</span>: <span class="n">69.4</span>, <span class="k">&quot;unit&quot;</span>: <span class="s">&quot;%&quot;</span> },
+  <span class="k">&quot;method&quot;</span>: { <span class="k">&quot;text&quot;</span>: <span class="s">&quot;Fotka talíře (podíl složek) a váha zbytků&quot;</span> },
+  <span class="k">&quot;component&quot;</span>: [
+    { <span class="k">&quot;code&quot;</span>: { <span class="k">&quot;coding&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:kod&quot;</span>, <span class="k">&quot;code&quot;</span>: <span class="s">&quot;p1146&quot;</span> }] },
+      <span class="k">&quot;valueCodeableConcept&quot;</span>: { <span class="k">&quot;coding&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:p1146&quot;</span>,
+        <span class="k">&quot;code&quot;</span>: <span class="s">&quot;3/4&quot;</span> }], <span class="k">&quot;text&quot;</span>: <span class="s">&quot;¾ porce&quot;</span> } },
+    <span class="c">… energie-snedeno 482 kcal · energie-porce 695 kcal · zbytky 108 g</span>
+    <span class="c">… bilkoviny-snedeno 24,8 g · bilkoviny-porce 39 g · chod, jidlo</span>
+    { <span class="k">&quot;code&quot;</span>: { <span class="k">&quot;coding&quot;</span>: [{ <span class="k">&quot;system&quot;</span>: <span class="s">&quot;urn:dosyta:slozka&quot;</span>, <span class="k">&quot;code&quot;</span>: <span class="s">&quot;maso&quot;</span> }] },
+      <span class="k">&quot;valueRatio&quot;</span>: { <span class="k">&quot;numerator&quot;</span>: { <span class="k">&quot;value&quot;</span>: <span class="n">78</span>, <span class="k">&quot;unit&quot;</span>: <span class="s">&quot;g&quot;</span> },
+                      <span class="k">&quot;denominator&quot;</span>: { <span class="k">&quot;value&quot;</span>: <span class="n">150</span>, <span class="k">&quot;unit&quot;</span>: <span class="s">&quot;g&quot;</span> } } },
+    <span class="c">… polevka 200/200 g · brambory 134/170 g · kapusta 150/150 g</span>
+  ] }<!-- FHIR-R4:KONEC -->
+</pre>
+
+  <div class="zal-bok">
+  <dl class="zal-legenda">
+    <dt>code</dt><dd>snedeno-porce: podle něj NIS záznamy hledá</dd>
+    <dt>valueQuantity</dt><dd>% snědené energie porce, místo odhadu od oka</dd>
+    <dt>component p1146</dt><dd>¼ · ½ · ¾ · celá: přesně pole P.1146 nového NIS</dd>
+    <dt>component</dt><dd>energie a bílkoviny snědeno i v porci, zbytky z váhy, po složkách snědeno / naloženo g</dd>
+    <dt>status · method</dt><dd>final, nebo preliminary ke kontrole · odkud číslo je</dd>
+  </dl>
+  <p class="zal-proc"><b>Proč R4 i R5:</b> sběrnice FNUSA dnes umí FHIR STU3 a R4. NutritionIntake je až v R5. Oba záznamy spojuje stejný identifier.</p>
+  </div>
+  <p class="sz-zdroj">HL7 FHIR R4 (4.0.1) Observation. Kód: integrace/dosyta_fhir.py, observation_jidla(). Sběrnice FNUSA: smlouva Tsm/2025/650/Lt. Pole P.1146: smlouva Tsm/2026/060.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Stejný oběd jako R4 Observation. To je dnes nejbližší standardní cesta, kterou sběrnice FNUSA přijme beze změny.", "Hodnota je 69,4 procenta snědené energie porce. Komponenta p1146 nese čtvrtinu ¾, přesně pole, kam sestra dnes kreslí odhadem. Vedle jsou energie a bílkoviny snědené i v porci, zbytky 108 g z váhy a po složkách snědeno ku naloženo, třeba maso 78 ze 150 g.", "Čtvrtina se počítá ze snědené energie: pod 12,5 procenta méně než čtvrtina, pod 37,5 čtvrtina, pod 62,5 půlka, pod 87,5 tři čtvrtiny, jinak celá.", "Proč dvakrát: R4 umí sběrnice dnes, R5 NutritionIntake je cílový zdroj pro příjem stravy. IRIS for Health umí obě verze vedle sebe. Když R5 zápis selže, R4 platí.", "Status preliminary znamená, že se fotka a váha rozcházely a záznam jde ke kontrole. Method a note říkají, odkud číslo je.", "Kategorie výživa v číselníku HL7 pro Observation není, proto zatím vlastní kódy urn:dosyta. Pro provoz LOINC nebo SNOMED CT a profil s IT nemocnice."]</script>
+</section>
+
+<!-- 93 · záložní slajd Paměť zvážených podnosů v InterSystems IRIS (vektorové vyhledávání). NÁVRH, ZATÍM NEPOSTAVENÉ: v repu není
+     (docs/HODNOCENI.md, docs/ARCHITEKTURA.md). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní.
+     Fakta o IRIS ověřená v oficiální dokumentaci InterSystems (docs.intersystems.com, InterSystems IRIS 2026.3, 29. 11. 2026):
+     - „Using Vector Search“ (KEY=GSQL_vecsearch): typy VECTOR a EMBEDDING, prvky FLOAT (výchozí), DOUBLE, DECIMAL, INTEGER; TO_VECTOR převádí text
+       na VECTOR; podobnost VECTOR_COSINE a VECTOR_DOT_PRODUCT („čím větší hodnota, tím podobnější“); nejpodobnější = SELECT TOP n … ORDER BY … DESC;
+       index HNSW (přibližné hledání) jen na VECTOR nebo EMBEDDING pevné délky typu DOUBLE nebo DECIMAL; embeddingy lze počítat v Embedded Python
+       libovolným balíkem, nebo typem EMBEDDING s pojmenovanou konfigurací modelu (z textu).
+     - SQL reference VECTOR_COSINE (KEY=RSQL_vectorcosine): vrací double od −1 do 1, vektory stejného typu a délky.
+     - SQL datové typy (KEY=RSQL_datatype): VECTOR(type,length), délku doporučeno uvést v CREATE TABLE.
+     - Novinky 2024.1 a 2024.3 (KEY=GCRN_new20241, GCRN_new20243): Vector Search od 2024.1 experimentálně, od 2024.3 plně podporované;
+       poznámky IRIS for Health 2024.1 (KEY=HXIHRN_new20241) Vector Search uvádějí taky.
+     Tabulka a dotaz jsou návrh (názvy sloupců a délka 512 jsou příklad), ne kód z repa. -->
+<section class="slajd zal" id="s-z-iris" data-nazev="Záloha: paměť v IRIS (návrh)" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · InterSystems IRIS · vektorové vyhledávání</p>
+  <h1 class="sz-nadpis">Paměť zvážených podnosů v IRIS.</h1>
+  <p class="zal-navrh">Návrh · zatím nepostavené</p>
+
+  <div class="zal-pamet">
+    <ol class="zal-kroky">
+      <li><b>Uložit:</b> každý zvážený podnos jako řádek. Vektor (embedding) výřezu talíře, jídlo z jídelníčku, gramy z váhy. Vektor počítá model uvnitř nemocnice.</li>
+      <li><b>Najít:</b> k nové fotce tři nejpodobnější zvážené podnosy téhož jídla, <code>VECTOR_COSINE</code> a <code>TOP 3</code>.</li>
+      <li><b>Použít:</b> dát je Claudovi jako vzory se skutečnými gramy, nebo z nich díly složek dopočítat přímo.</li>
+      <li><b>Hlídat:</b> když nový odhad sousedům nesedí, podnos jde ke kontrole.</li>
+    </ol>
+    <pre class="zal-kod" aria-label="Návrh tabulky a dotazu v IRIS SQL"><span class="c">-- paměť: jen zvážené podnosy, nikdy odhady</span>
+<span class="m">CREATE TABLE</span> Dosyta.Podnos (
+  Jidlo    VARCHAR(40),          <span class="c">-- „pecene“</span>
+  Den      DATE,
+  ZbytkyG  NUMERIC(6,1),         <span class="c">-- z váhy</span>
+  SlozkyG  VARCHAR(400),         <span class="c">-- po složkách</span>
+  Obraz    <span class="m">VECTOR</span>(DOUBLE, <span class="n">512</span>)   <span class="c">-- výřez talíře</span>
+)
+
+<span class="c">-- nová fotka: 3 nejpodobnější podnosy</span>
+<span class="m">SELECT TOP</span> <span class="n">3</span> ZbytkyG, SlozkyG
+<span class="m">FROM</span> Dosyta.Podnos <span class="m">WHERE</span> Jidlo = ?
+<span class="m">ORDER BY</span> <span class="m">VECTOR_COSINE</span>(Obraz,
+         <span class="m">TO_VECTOR</span>(?, DOUBLE)) <span class="m">DESC</span></pre>
+  </div>
+
+  <p class="zal-pruh"><b>Proč v IRIS:</b> paměť leží v nemocnici ve stejné databázi jako záznamy FHIR. Žádná další databáze, žádná další služba venku.</p>
+  <p class="sz-zdroj">IRIS Vector Search (VECTOR, TO_VECTOR, VECTOR_COSINE, HNSW): docs.intersystems.com, „Using Vector Search“. Od 2024.1, plně od 2024.3.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Tohle je návrh, zatím nepostavený. Postavené máme FHIR zápis do IRIS, ten běží.", "Princip: každý podnos, který projde stanicí, má skutečné gramy z váhy. Uložíme k němu vektor výřezu talíře, tedy číselný otisk toho, jak talíř vypadá, a jídlo z jídelníčku.", "U nové fotky IRIS přímo v SQL najde tři nejpodobnější zvážené podnosy téhož jídla, funkcí VECTOR_COSINE. Ty dostane Claude jako vzory se skutečnými gramy. Nebo z nich díly spočítáme rovnou bez modelu.", "Proč IRIS: typ VECTOR a podobnostní funkce jsou v IRIS SQL od verze 2024.1, od 2024.3 plně podporované, pro velké objemy index HNSW. Paměť je ve stejné databázi jako FHIR záznamy, v nemocnici. Nic dalšího ven.", "Odkud vektor: počítá ho obrazový model uvnitř nemocnice, IRIS umí embeddingy počítat i přes Embedded Python. Druhá varianta: Claude talíř popíše větou a IRIS ji převede typem EMBEDDING. Ven tím nic navíc nejde.", "Gramy po složkách do paměti jen ze skutečného vážení, v pilotu vážením každé složky zvlášť. V běžném provozu celkové gramy z váhy. Odhady do paměti nikdy."]</script>
+</section>
+
+<!-- 93a · záložní slajd Jak se to „trénuje“ (Ondra). Jen na otázky (klávesa Z). Claude se nedotrénovává (claude-opus-5-5 bez dotrénování,
+     docs/HODNOCENI.md, Metodika: Model). „Učení“ = rostoucí paměť zvážených podnosů v IRIS ze slajdu 93: NÁVRH, ZATÍM NEPOSTAVENÉ.
+     Co do paměti nesmí: odhad bez váhy, záznam ke kontrole (status preliminary), nepřiřazený podnos (APLIKACE.md, „Když něco nesedí“).
+     Že paměť pomáhá, netvrdíme: změří to pilot (1 oddělení, 4 týdny, každý den proti váze). -->
+<section class="slajd zal" id="s-z-uceni" data-nazev="Záloha: jak se model učí (návrh)" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Trénování modelu</p>
+  <h1 class="sz-nadpis">Model nepřeučujeme. Roste paměť.</h1>
+  <p class="zal-navrh">Návrh · zatím nepostavené</p>
+
+  <div class="zal-mriz zal-uceni" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="zal-karta"><h3>Co se nemění</h3><p>Claude bez dotrénování, stejný model a stejný pokyn. Model nevidí pacienta, jen talíř a seznam složek.</p></div>
+    <div class="zal-karta"><h3>Co roste</h3><p>Paměť zvážených podnosů v IRIS. Každé vážení je kontrola i označený příklad. Štítek dodá váha, nikdo nic ručně neznačkuje.</p></div>
+    <div class="zal-karta"><h3>Co do paměti nesmí</h3><p>Odhad bez váhy, podnos ke kontrole (<code>preliminary</code>), nepřiřazený podnos. Jen změřené.</p></div>
+  </div>
+
+  <ol class="zal-smycka" aria-label="Smyčka učení">
+    <li>Podnos projede stanicí: <b>fotka</b></li>
+    <li>Váha změří zbytky: <b>skutečné gramy</b></li>
+    <li>Záznam pro lékaře (FHIR) a <b>vzor do paměti</b></li>
+    <li>Další podnos téhož jídla má <b>víc vzorů</b></li>
+  </ol>
+
+  <p class="zal-pruh"><b>Jak poznáme, že to pomáhá:</b> pilot měří chybu po složkách proti váze týden po týdnu, se vzory z paměti a bez nich. Do té doby nic neslibujeme.</p>
+  <p class="sz-zdroj">Model claude-opus-5-5 bez dotrénování, výstup jako JSON schéma (aplikace/server.py). Paměť v IRIS je návrh ze slajdu Paměť zvážených podnosů, v repu zatím není.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Model netrénujeme. Claude používáme tak, jak je, bez dotrénování. Dostane fotku talíře a seznam složek z jídelníčku a vrátí, jaký díl každé složky zbyl.", "To, čemu říkáme učení, je paměť. Každý podnos, který projde stanicí, má skutečné gramy z váhy. Je to zároveň kontrola odhadu i hotový označený příklad, bez ručního značkování.", "Ty příklady dostane model jako vzory u dalšího podobného talíře. Čím víc podnosů téhož jídla, tím víc vzorů. To je návrh, zatím nepostavený.", "Do paměti jde jen změřené. Odhad bez váhy, podnos ke kontrole nebo nepřiřazený podnos ne, jinak by se chyby učily samy od sebe.", "Jestli to opravdu zlepšuje přesnost, změří pilot: chyba po složkách proti váze týden po týdnu, se vzory a bez nich.", "Kdyby nemocnice jednou chtěla vlastní lokální model, paměť zvážených podnosů je hotová trénovací sada. To je ale až další krok."]</script>
+</section>
+
+<!-- 94 · záložní slajd Soukromí (Ondra). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní. -->
+<section class="slajd zal" id="s-z-data" data-nazev="Záloha: co kam jde" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Soukromí</p>
+  <h1 class="sz-nadpis">Co kam jde.</h1>
+  <table class="zal-tab zal-dvasloupce">
+      <tr><th>Zůstává v nemocnici</th><th>Ven (Claude API)</th></tr>
+      <tr><td>fotka celého podnosu s lístečkem</td><td>jen výřez talíře</td></tr>
+      <tr><td>identifikátor pacienta a spojení s ním</td><td>bez lístečku, lidí a jmen</td></tr>
+      <tr><td>záznamy o jídle (FHIR) a paměť (IRIS)</td><td>jen co je na talíři</td></tr>
+      <tr><td>pokud nemocnice chce: i model (lokální)</td><td>nic dalšího</td></tr>
+  </table>
+  <p class="sz-zdroj">Pravidlo pořadatelů a FNUSA: Claude jen na fotky jídla. Souhrny a doporučení počítají pravidla v aplikaci, ne jazykový model.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Ven jde jen výřez talíře. S pacientem ho spojí až server nemocnice podle identifikátoru z lístečku. Kdyby nemocnice chtěla všechno u sebe, model se dá vyměnit za lokální."]</script>
+</section>
+
+<!-- 96 · záložní slajd Konkurence (Ondra). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní. -->
+<section class="slajd zal" id="s-z-konkurence" data-nazev="Záloha: konkurence" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Konkurence</p>
+  <h1 class="sz-nadpis">Podobné systémy existují. Trh je skutečný.</h1>
+  <table class="zal-tab zal-dvasloupce">
+      <tr><th>Kdo</th><th>Co dělá</th></tr>
+      <tr><td>Nutrai FoodScanner (Švýcarsko)</td><td>3D kamera u výdeje a vracení, čárový kód, do nemocničního systému, výrobce uvádí ±10 %</td></tr>
+      <tr><td>Skeal (Monako)</td><td>telefon, fotka před a po, pilot na geriatrii</td></tr>
+      <tr><td>Trayvisor, Foodintech (Francie)</td><td>z CHU Dijon, telefon na vozíku, upozornění dietologům</td></tr>
+      <tr><td>Nuvilab Nutri-Guard (Korea, USA)</td><td>fotky před a po, kalorie a bílkoviny, firma uvádí 35+ nemocnic v USA</td></tr>
+  </table>
+  <p class="zal-lisime"><b>Čím se lišíme:</b> skutečná váha zbytků · stanice tam, kde se dnes vysypává, s lístečkem, který už existuje · česká jídla, FHIR a InterSystems, které FNUSA má · návrh jídla podle toho, co pacientovi chutná.</p>
+  <p class="sz-zdroj">Weby firem, 28. 11. 2026, údaje nezávisle neověřené. Netvrdíme, že jsme první, přesnější ani levnější.</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Podobné systémy ve Francii, Švýcarsku a USA existují, a to potvrzuje, že to nemocnice potřebují a platí za to. My vážíme, stavíme do stávajícího provozu FNUSA a navrhujeme jídlo podle chuti."]</script>
+</section>
+
+<!-- 97 · záložní slajd Zdroje k hlavním slajdům (Ondra). Jen na otázky: klávesa Z skočí na první záložní, číslem v adrese na konkrétní.
+     Čísla vlevo = pořadí hlavního slajdu v prezentaci (#1–#11; 8 Jak to děláme, 9 karta v NIS, 10 Škálovatelnost, 11 Konec).
+     Zdroje podle KOSTRA-PREZENTACE.md (Zdroje čísel, Zdroje k datům), README.md (oddíl 7) a řádků sz-zdroj na slajdech. Pokračování: 97a. -->
+<section class="slajd zal" id="s-z-zdroje" data-nazev="Záloha: zdroje k hlavním slajdům" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Zdroje 1/2 · hlavní slajdy</p>
+  <h1 class="sz-nadpis">Odkud jsou čísla.</h1>
+  <ul class="zal-zdroje zal-zdroje-hust">
+    <li><b>1</b> maso 28 z 39 g bílkovin (72 %), oběd 695 kcal: oběd dieta 3, jídelníček kuchyně FNUSA 23. 11. 2026</li>
+    <li><b>2</b> 61 % zápisů sedí s váhou, příjem spíš nadhodnocuje: Favaretto et al., Nutrients 2026 (Padova, 362 podnosů)</li>
+    <li><b>3</b> 2× riziko úmrtí do 30 dnů při čtvrtině porce: Hiesmayr et al., Clin Nutr 2009 (nutritionDay, 16 290 pacientů, průřezová data, jen souvislost) · 10 % → 7 % úmrtnost: Schuetz et al., Lancet 2019 (EFFORT, randomizovaná studie)</li>
+    <li><b>4</b> 108 g → maso 72 g, brambory 36 g, snědl 69 %: příklad z ukázkových dat aplikace (receptura oběda 23. 11.)</li>
+    <li><b>5</b> cíl 27 kcal a 1 g bílkovin na kilo: Gomes et al., ESPEN guideline, Clin Nutr 2018 · pod 75 % 5 dní → terapeut: protokol EFFORT (Schuetz 2019) · 1 900 kcal a 70 g: příklad pro 70 kg</li>
+    <li><b>6</b> ⅓ jídla se vrací: zadání výzvy (studie z Itálie a Libanonu), Padova 30,7 % (Favaretto 2026) · návrh jídel: jídelníček FNUSA 23.–29. 11.</li>
+    <li><b>7</b> sedí s váhou do ±10 %: od oka 28 % (Favaretto 2026, 362 podnosů) · jen fotka 8 % = 1 z 12 nádob, náš test přes Claude API 28. 11. 2026 · s váhou 100 % celkových gramů, složky neověřeny</li>
+    <li><b>8–9</b> 3D kamera (LiDAR) a paměť podnosů v IRIS jsou návrh · karta NIS: simulace, smyšlený pacient · pole snědeno ¼–celá: nový NIS FNUSA, smlouva Tsm/2026/060, P.1146</li>
+    <li><b>10</b> ~600 porcí pro pacienty denně: fnusa.cz, rozhovor 30. 7. 2025 · jedna centrální jídelna: ověřeno ve FNUSA 28. 11. · obrys Česka: Natural Earth, body na mapě ilustrační</li>
+    <li><b>11</b> až 1,5× delší pobyt podvyživených: přehled literatury v úvodu Favaretto 2026 (jejich zdroj č. 5), ne náš výsledek</li>
+    <li><b>Obrazy</b> 3D scény jsou ilustrace podle fotek z FNUSA · pacienti a obrazovky aplikace jsou ukázková data · vlastní přepočty na peníze, kila ani životy neděláme</li>
+  </ul>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Zdroje k hlavním slajdům, číslo vlevo je pořadí slajdu. Další slajd má zdroje k záložním slajdům a k odpovědím: měření, FHIR, IRIS, klinická pravidla, provoz FNUSA a konkurence.", "Hiesmayr je průřezová studie, ukazuje souvislost, ne příčinu. Příčinu ukazuje randomizovaná EFFORT: včasná nutriční podpora snížila úmrtnost. Že díky nám přijde podpora dřív, musí ukázat pilot.", "Jedenapůlkrát delší pobyt není náš výsledek, je to přehled literatury v úvodu Favaretta."]</script>
+</section>
+
+<!-- 97a · záložní slajd Zdroje k záložním slajdům a k odpovědím na otázky (Ondra). Jen na otázky (klávesa Z).
+     Podle KOSTRA-PREZENTACE.md (Zdroje čísel, Zdroje k datům, otázky), README.md, docs/HODNOCENI.md, podklady/PRIPRAVA-PROSECKY.md,
+     integrace/README.md a oficiální dokumentace HL7 a InterSystems (ověřeno 29. 11. 2026).
+     Čas sester na zápis příjmu jídla: spolehlivý zdroj s měřením u sester v běžném provozu jsme nenašli, proto tu není (29. 11. 2026). -->
+<section class="slajd zal" id="s-z-zdroje-2" data-nazev="Záloha: zdroje k zálohám a otázkám" data-kroky="0" data-zaloha>
+  <p class="sz-nad">Záloha · Zdroje 2/2 · záložní slajdy a otázky</p>
+  <h1 class="sz-nadpis">Odkud je zbytek.</h1>
+  <ul class="zal-zdroje zal-zdroje-hust">
+    <li><b>Měření</b> 12 nádob, claude-opus-5-5, 28. 11. 2026: podklady/test-api (sada.json, vysledky.json) · intervaly bootstrap 31–95 g, Wilson 1–35 %: docs/HODNOCENI.md · osnova TRIPOD+AI (Collins et al., BMJ 2024) · porce 338 a 382 g proti 500 g: týž test</li>
+    <li><b>Padova</b> chyba sester asi 160 g na podnos, do ±10 % 28 %, AI se 4 kamerami asi 40 g na 23 podnosech: Favaretto 2026 · <b>Bern</b> hloubková kamera, chyba živin kolem 15 %: Lu 2019, Papathanail 2021 · <b>Skotsko</b> třetina jídel v záznamech chyběla: Bartkowiak et al. 2015 (27 pacientů)</li>
+    <li><b>FHIR</b> R5 NutritionIntake (Trial Use) a R4 Observation 4.0.1: hl7.org/fhir · ověřeno na InterSystems IRIS for Health Community 2026.1, 29. 11. 2026: integrace/README.md</li>
+    <li><b>IRIS</b> Vector Search (VECTOR, TO_VECTOR, VECTOR_COSINE, HNSW): docs.intersystems.com, „Using Vector Search“, od 2024.1, plně podporované od 2024.3 · paměť podnosů je náš návrh</li>
+    <li><b>FNUSA</b> integrační platforma na InterSystems HealthShare a IRIS for Health, sběrnice FHIR STU3 a R4: smlouva Tsm/2025/650/Lt · nový NIS: smlouva Tsm/2026/060 (P.1145 objednávky diet, P.1146 snědeno ¼–celá, P.162–165 čárové kódy, P.596 žádanka)</li>
+    <li><b>Provoz</b> tabletový pás, kolem 80 diet: fnusa.cz 30. 7. 2025 · pás: smlouva Tsm/2022/702/Lt · vozíky euronorm 530 × 370 mm: zakázka FNUSA 2026 · náramek: nemocniční řád FNUSA · stanice a lísteček: ověřeno na oddělení 28. 11.</li>
+    <li><b>Pravidla</b> NRS 2002: Kondrup et al., Clin Nutr 2003 · GLIM: Cederholm et al., Clin Nutr 2019 (aktualizace 2025) · příjem hodnotit denně: ESPEN, nemocniční výživa, doporučení 55 · bílkoviny 1,2–1,5 g/kg, příjem každých 24–48 h: protokol EFFORT, Int J Clin Trials 2018</li>
+    <li><b>Konkurence</b> weby firem 28. 11. 2026, nezávisle neověřené: Nutrai, Skeal, Trayvisor / TrayHealth, Foodintech, Nuvilab · koše na odpad kuchyně: Winnow, Leanpath, Orbisk</li>
+  </ul>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Zdroje k záložním slajdům a k odpovědím na otázky.", "Kdyby padla otázka, kolik času dnes sestry stráví zápisem příjmu: spolehlivé měření u sester v běžném provozu jsme nenašli, tak číslo neříkáme. Čas na podnos změří pilot.", "Padova: autoři sami píšou, že převahu jejich AI nad zápisem sester zatím prokázat nelze, AI měřili jen na 23 podnosech.", "Konkurence: údaje jsou z webů firem, nezávisle je nikdo neověřil. Netvrdíme, že jsme přesnější ani levnější."]</script>
+</section>
+
+<!-- 98 · záložní slajd: karta pacienta v nemocničním systému (Honza). SIMULACE, ne skutečný NIS FNUSA: bez loga, názvu a barev dodavatele.
+     Jen na otázky (klávesa Z); v hlavní linii je Ondrův slajd Rovnou v NISu (08-nis) se stejným pacientem. Vše na stisk (data-kroky="3"):
+     0 karta pacienta otevřená na dekurzu · 1 v menu přibude Nutrice (Dosyta): orientační bilance stravy ¼–celá porce vyplněná změřeným číslem,
+     dnešek proti cíli a pět dní pod 75 % · 2 upozornění a žádanka o nutriční intervenci · 3 výňatek záznamu FHIR R5 NutritionIntake.
+     Názvy polí a modulů podle specifikace nového NIS FNUSA (smlouva Tsm/2026/060: P.1146 orientační bilance stravy ¼, ½, ¾, celá porce,
+     P.596 žádanka o nutriční intervenci, kapitola Nutrice v ošetřovatelské dokumentaci). Čísla z ukázkových dat aplikace (aplikace/data.js,
+     pacient 4127, 74 kg) ve stavu po ukázce na slajdu 7, stejná jako na slajdu 08-nis: cíl 2 000 kcal a 74 g, dnes 74 % a 90 %,
+     dny 25.–29. 11. 59/57/59/57/74 %, oběd 69 % (pole ¼–celá: ¾), bílkoviny oběda 25 z 39 g, pečeně 78 ze 150 g (52 %). -->
+<section class="slajd zal" id="s-z-nis" data-nazev="Záloha: karta pacienta v NIS" data-kroky="3" data-zaloha>
+  <p class="sz-nad">Záloha · Napojení na nemocniční systém</p>
+  <h1 class="sz-nadpis nis-nadpis">Lékař to vidí ve své kartě pacienta.</h1>
+
+  <div class="nis-okno" role="img" aria-label="Simulace karty pacienta v nemocničním informačním systému: Dosyta vyplní orientační bilanci stravy">
+    <div class="nis-lista">
+      <span class="nis-app">NIS</span><span class="nis-cesta">Hospitalizace › II. interní klinika › Karta pacienta</span>
+      <span class="nis-sim">Simulace · ukázková data</span>
+    </div>
+    <div class="nis-pacient">
+      <b class="nis-jmeno">N. Jaroslav</b>
+      <span>78 let · muž</span><span>II. interní klinika · pokoj 12</span><span>Dieta 3</span><span>74 kg</span>
+      <span class="nis-flag">NRS 2002: 3 b. · riziko</span>
+      <span class="nis-id">kód lístečku 4127</span>
+    </div>
+    <nav class="nis-menu" aria-hidden="true">
+      <span class="m-prehled">Přehled</span>
+      <span class="m-dekurz">Dekurz</span>
+      <span>Ordinace</span>
+      <span>Výsledky</span>
+      <span>Žádanky</span>
+      <span>Konzilia</span>
+      <span>Ošetřovatelská dok.</span>
+      <span class="m-vyziva">Nutrice <i class="nis-zdroj-cip">Dosyta</i></span>
+    </nav>
+    <div class="nis-obsah">
+      <!-- 0 obvyklý pohled: dekurz -->
+      <div class="nis-dekurz bez-posunu" data-jen-krok="0">
+        <p class="nis-h">Dekurz</p>
+        <div class="nis-zapis"><span class="nis-cas">28. 11. · 9:40 · Vizita</span>
+          <p>Pacient klidný, afebrilní, oběhově stabilní. Chuť k jídlu snížená.</p>
+          <p>Plán: pokračovat v terapii, kontrola laboratoře zítra.</p></div>
+        <div class="nis-zapis"><span class="nis-cas">27. 11. · 10:05 · Vizita</span>
+          <p>Bez obtíží, mobilizace s doprovodem. Bez změny medikace.</p></div>
+      </div>
+
+      <!-- 1 nutrice z Dosyta: orientační bilance stravy vyplněná změřeným číslem, dnešek proti cíli a pět dní -->
+      <div class="nis-vyziva bez-posunu" data-krok="1">
+        <p class="nis-h">Nutrice · orientační bilance stravy <span class="nis-aktual">zapisuje Dosyta · poslední záznam 19:02 · stanice v centrální jídelně</span></p>
+        <div class="nis-dnes">
+          <div class="nis-mer"><span class="nis-mer-co">Energie dnes</span><b>74&nbsp;%</b><span class="nis-mer-z">1 477 z 2 000 kcal</span></div>
+          <div class="nis-mer"><span class="nis-mer-co">Bílkoviny dnes</span><b class="je-ok">90&nbsp;%</b><span class="nis-mer-z">66 z 74 g</span></div>
+        </div>
+        <div class="nis-tyden" aria-hidden="true">
+          <p class="nis-tyden-nad">Energie · posledních 5 dní</p>
+          <div class="nis-plocha">
+            <span class="nis-hranice"><i>75&nbsp;% cíle</i></span>
+            <div class="nis-sloupec" style="--v: 59; --i: 0"><i></i><b>59</b></div>
+            <div class="nis-sloupec" style="--v: 57; --i: 1"><i></i><b>57</b></div>
+            <div class="nis-sloupec" style="--v: 59; --i: 2"><i></i><b>59</b></div>
+            <div class="nis-sloupec" style="--v: 57; --i: 3"><i></i><b>57</b></div>
+            <div class="nis-sloupec" style="--v: 74; --i: 4"><i></i><b>74</b></div>
+          </div>
+          <div class="nis-dny"><span>st</span><span>čt</span><span>pá</span><span>so</span><span>ne</span></div>
+        </div>
+        <table class="nis-tab">
+          <tr><th>Jídlo</th><th>Porce</th><th>Bílkoviny</th><th>Poznámka</th></tr>
+          <tr><td>Oběd 29. 11. · dieta 3</td>
+            <td><span class="nis-porce"><i>¼</i><i>½</i><i class="je-vybrana">¾</i><i>celá</i></span><span class="nis-zmereno">změřeno 69&nbsp;%</span></td>
+            <td>25 z 39 g · 64 %</td><td>pečeně jen z 52 %</td></tr>
+        </table>
+      </div>
+
+      <!-- 2 upozornění a akce -->
+      <div class="nis-upozorneni bez-posunu" data-krok="2">
+        <span class="nis-vykricnik" aria-hidden="true">!</span>
+        <p>5 dní po sobě pod 75 % cíle<br><span>doporučena nutriční intervence (protokol EFFORT)</span></p>
+        <span class="nis-tlacitko">Žádanka o nutriční intervenci</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 co přesně do NIS přišlo: výňatek záznamu FHIR -->
+  <pre class="nis-fhir" data-krok="3" aria-label="Výňatek záznamu FHIR R5 NutritionIntake"><span class="k">"resourceType"</span>: <span class="s">"NutritionIntake"</span>,
+<span class="k">"subject"</span>: { <span class="k">"identifier"</span>: { <span class="k">"value"</span>: <span class="s">"4127"</span> } },
+<span class="k">"consumedItem"</span>: [ { <span class="s">"vepřová pečeně"</span>,
+    <span class="k">"amount"</span>: <span class="n">78</span> <span class="s">"g"</span> }, … ],
+<span class="k">"ingredientLabel"</span>: [ { <span class="s">"Bílkoviny"</span>,
+    <span class="k">"amount"</span>: <span class="n">25</span> <span class="s">"g"</span> } ]<b class="nis-fhir-pod">FHIR R5 · přes integrační platformu nemocnice (InterSystems) · výňatek</b></pre>
+
+  <p class="sz-zdroj">Simulace, ne skutečný NIS. Bilanci stravy ¼–celá porce a žádanku o nutriční intervenci požaduje nový NIS FNUSA (Tsm/2026/060, P.1146, P.596).</p>
+  <script type="application/json" class="poznamky-data">["záloha · otázky", "Nový NIS FNUSA má podle smlouvy pole, kam sestra odhadem zakreslí čtvrtinu, půlku, tři čtvrtiny nebo celou porci. Dosyta ho vyplní sama, změřeným číslem.", "[mezerník] Lékař vidí, že dnes pacient snědl 74 procent energie a 90 procent bílkovin a pět dní po sobě je pod třemi čtvrtinami cíle.", "[mezerník] Systém sám nabídne žádanku o nutriční intervenci, lékař jen klikne.", "[mezerník] Data jdou ve standardu FHIR přes integrační platformu nemocnice, která běží na InterSystems. Napojení se nepíše na míru."]</script>
+</section>
+
+</div>
+</div>
+
+<div class="poznamky" id="poznamky" hidden>
+  <div class="hlava"><span id="poznamky-hlava-text"></span><span id="hud-cas">0:00</span></div>
+  <div id="poznamky-text"></div>
+</div>
+<div class="cerna" id="cerna" hidden></div>
+
+<script src="js/00-pismo.js"></script>
+<script src="js/s01-predstavte-si.js"></script>
+<script src="js/s02-nikdo-si-nevsimne.js"></script>
+<script src="js/s03-proc-na-tom-zalezi.js"></script>
+<script src="js/s04-dosyta-zmeri-samo.js"></script>
+<script src="js/s05-potreba.js"></script>
+<script src="js/s06-chut.js"></script>
+<script src="js/s07-funguje.js"></script>
+<script src="js/s08-jak.js"></script>
+<script src="js/s08-nis.js"></script>
+<script src="js/s09-skala.js"></script>
+<script src="js/s10-konec.js"></script>
+<script src="spolecne/deck.js"></script>
+</body>
+</html>

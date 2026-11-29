@@ -1,0 +1,56 @@
+<!-- 02 · Nikdo si toho nevšimne (staví Ondra, mluví Dan). Porcelánové pozadí, vše na stisk (data-kroky="3"):
+     2.0 nadpis · 2.1 papírová karta sestry s talířem nakresleným tužkou a vyšrafovanou půlkou (šrafy se po stisku dokreslí) ·
+     2.2 řetěz obrázek → přepis → systém, každý článek rozmazanější (z ½ je v systému 50 %) · 2.3 obří 61 % zápisů sedí s váhou.
+     Tužková šedá = dnešní stav, rajčatová = problém. Pohyb jen přes CSS přechody na třídě .je od decku. -->
+<section class="slajd" id="s-nikdo" data-nazev="Nikdo si toho nevšimne" data-kroky="3">
+  <!-- Danovy 3D klipy: 2.0 sestra odnáší nedojedený podnos · 2.1 kreslí do papírové karty · od 2.2 ztlumené pod kartou a řetězem -->
+  <!-- při příchodu ze slajdu 1: nahoře stejný poslední snímek (talíř zblízka, media/svet-uvod.jpg), pod ním klip přiblížený 3,2× tak,
+       aby jeho talíř ležel na stejném místě; snímek se rozplyne a kamera se oddálí do pokoje (třídy .ni-z-uvodu a .ni-jede) -->
+  <div class="ni-kamera bez-vstupu" aria-hidden="true">
+    <video class="ni-video bez-vstupu" muted playsinline preload="auto" src="media/pribeh-2-odnasi.mp4" aria-hidden="true"></video>
+  </div>
+  <img class="ni-most bez-vstupu" src="media/svet-uvod.jpg" alt="" width="1920" height="1080" decoding="async" aria-hidden="true">
+  <video class="ni-video ni-video2 bez-vstupu" muted playsinline preload="auto" src="media/pribeh-3-papir.mp4" aria-hidden="true"></video>
+  <!-- porcelánový pás pod nadpisem, dokud jdou klipy naplno (2.0, 2.1); teplé klipy jsou tmavší než dřívější bílé -->
+  <div class="ni-zavoj bez-vstupu" aria-hidden="true"></div>
+  <h1 class="sz-nadpis ni-nadpis">Nikdo si toho nevšimne.</h1>
+
+  <!-- 2.2 předtištěný arch sestry: 20 koleček (talířů) na A4, u každého jídla se jen vybarví, kolik snědl; dnes půlka (bez jmen, jen šedé řádky) -->
+  <svg class="ni-karta" data-krok="2" viewBox="0 0 420 540" width="420" height="540" aria-label="Předtištěný arch sestry s koly talířů, dnešní oběd vybarvený napůl">
+    <defs>
+      <filter id="ni-stin" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1e1a16" flood-opacity="0.1"/></filter>
+      <clipPath id="ni-pulka"><path d="M175 270A30 30 0 0 1 175 330Z"/></clipPath>
+    </defs>
+    <rect x="10" y="10" width="400" height="520" rx="10" class="ni-papir" filter="url(#ni-stin)"/>
+    <rect x="40" y="40" width="170" height="13" rx="6.5" class="ni-radek"/><rect x="40" y="64" width="110" height="11" rx="5.5" class="ni-radek"/>
+    <rect x="63" y="98" width="44" height="9" rx="4.5" class="ni-radek"/><rect x="153" y="98" width="44" height="9" rx="4.5" class="ni-radek"/><rect x="243" y="98" width="44" height="9" rx="4.5" class="ni-radek"/><rect x="333" y="98" width="44" height="9" rx="4.5" class="ni-radek"/>
+    <circle cx="85" cy="150" r="30" class="ni-tisk"/><circle cx="175" cy="150" r="30" class="ni-tisk"/><circle cx="265" cy="150" r="30" class="ni-tisk"/><circle cx="355" cy="150" r="30" class="ni-tisk"/><circle cx="85" cy="225" r="30" class="ni-tisk"/><circle cx="175" cy="225" r="30" class="ni-tisk"/><circle cx="265" cy="225" r="30" class="ni-tisk"/><circle cx="355" cy="225" r="30" class="ni-tisk"/><circle cx="85" cy="300" r="30" class="ni-tisk"/><circle cx="175" cy="300" r="30" class="ni-tisk"/><circle cx="265" cy="300" r="30" class="ni-tisk"/><circle cx="355" cy="300" r="30" class="ni-tisk"/><circle cx="85" cy="375" r="30" class="ni-tisk"/><circle cx="175" cy="375" r="30" class="ni-tisk"/><circle cx="265" cy="375" r="30" class="ni-tisk"/><circle cx="355" cy="375" r="30" class="ni-tisk"/><circle cx="85" cy="450" r="30" class="ni-tisk"/><circle cx="175" cy="450" r="30" class="ni-tisk"/><circle cx="265" cy="450" r="30" class="ni-tisk"/><circle cx="355" cy="450" r="30" class="ni-tisk"/>
+    <g class="ni-minule"><circle cx="85" cy="150" r="30" class="ni-vybarveno"/><path d="M175 150L175 120A30 30 0 1 1 145.0 150.0Z" class="ni-vybarveno"/><path d="M265 150L265 120A30 30 0 0 1 265.0 180.0Z" class="ni-vybarveno"/><circle cx="355" cy="150" r="30" class="ni-vybarveno"/><path d="M85 225L85 195A30 30 0 0 1 115.0 225.0Z" class="ni-vybarveno"/><path d="M175 225L175 195A30 30 0 1 1 145.0 225.0Z" class="ni-vybarveno"/><circle cx="265" cy="225" r="30" class="ni-vybarveno"/><path d="M355 225L355 195A30 30 0 0 1 355.0 255.0Z" class="ni-vybarveno"/><path d="M85 300L85 270A30 30 0 1 1 55.0 300.0Z" class="ni-vybarveno"/></g>
+    <g class="ni-srafy" clip-path="url(#ni-pulka)"><path pathLength="1" d="M133 299.5L217 215.5"/><path pathLength="1" d="M133 308.0L217 224.0"/><path pathLength="1" d="M133 316.5L217 232.5"/><path pathLength="1" d="M133 325.0L217 241.0"/><path pathLength="1" d="M133 333.5L217 249.5"/><path pathLength="1" d="M133 342.0L217 258.0"/><path pathLength="1" d="M133 350.5L217 266.5"/><path pathLength="1" d="M133 359.0L217 275.0"/><path pathLength="1" d="M133 367.5L217 283.5"/><path pathLength="1" d="M133 376.0L217 292.0"/><path pathLength="1" d="M133 384.5L217 300.5"/></g>
+    <circle cx="175" cy="300" r="30" class="ni-tuzka ni-dnes"/>
+  </svg>
+
+  <!-- 2.2 řetěz: obrázek → přepis → systém, každý článek rozmazanější -->
+  <div class="ni-retez" data-krok="2">
+    <p class="ni-clanek ni-c1">obrázek</p>
+    <span class="ni-sipka ni-s1" aria-hidden="true">→</span>
+    <div class="ni-dlazdice ni-d2">
+      <div class="ni-obsah"><span class="ni-rukou">½</span></div>
+      <p class="ni-clanek">přepis</p>
+    </div>
+    <span class="ni-sipka ni-s2" aria-hidden="true">→</span>
+    <div class="ni-dlazdice ni-d3">
+      <div class="ni-obsah ni-obrazovka"><i></i><i></i><b>50 %</b><i></i></div>
+      <p class="ni-clanek">systém</p>
+    </div>
+  </div>
+
+  <!-- 2.3 obří 61 % -->
+  <div class="ni-cislo" data-krok="3">
+    <p class="sz-cislo">61<small>&nbsp;%</small></p>
+    <p class="ni-popis">zápisů sedí<br>s&nbsp;váhou</p>
+  </div>
+
+  <p class="sz-zdroj" data-krok="3">61 % zápisů sedí s váhou: Favaretto et al., Nutrients 2026.</p>
+  <script type="application/json" class="poznamky-data">["0:16–0:38 · Dan", "(běží klip: sestra odnáší nedojedený podnos) Sestra podnos odnese", "[mezerník] (klip: sestra kreslí kolečko) a v kolečku na archu vybarví půlku. Ten obrázek pak někdo čte", "[mezerník] a přepisuje do systému.", "[mezerník] S váhou sedí jen v šedesáti procentech a příjem spíš nadhodnocuje. Na kartě jíte půlku, ve skutečnosti den po dni míň."]</script>
+</section>
